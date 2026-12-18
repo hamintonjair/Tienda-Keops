@@ -10,7 +10,7 @@ class Paginas extends CI_Controller {
 		session_start();
 		if(empty($_SESSION['login']))
 		{
-            echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';	
+            echo '<script>window.location.href="/login"</script>';	
 		}
         $this->load->model("Helpers"); 
         $this->load->model("PaginasModel");
@@ -20,7 +20,7 @@ class Paginas extends CI_Controller {
 	public function Paginas()
 	{
 		if(empty($_SESSION['permisosMod']->r)){
-            echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+            echo '<script>window.location.href="/dashboard"</script>';	
 		}        
 		
         $this->load->view('layouts/Administrador/header_admin');		
@@ -35,7 +35,7 @@ class Paginas extends CI_Controller {
 
 		if(empty($_SESSION['permisosMod']->u)){
 
-            echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+            echo '<script>window.location.href="/dashboard"</script>';	
 		}
 		$idpost = intval($idpost);
 
@@ -44,7 +44,7 @@ class Paginas extends CI_Controller {
 			$infoPage = $this->Helpers->getInfoPage($idpost);
           
 			if(empty($infoPage)){
-                echo '<script>window.location.href="http://localhost/sitio-keops/paginas"</script>';			
+                echo '<script>window.location.href="/paginas"</script>';			
 			}else{
 				$data['infoPage'] = $infoPage;            
 			}
@@ -55,7 +55,7 @@ class Paginas extends CI_Controller {
             $this->load->view('layouts/Administrador/footer_admin' );	    
 	
 		}else{
-            echo '<script>window.location.href="http://localhost/sitio-keops/paginas"</script>';		
+            echo '<script>window.location.href="/paginas"</script>';		
 		}
 
 	}
@@ -63,7 +63,7 @@ class Paginas extends CI_Controller {
 	public function crear(){
 
 		if(empty($_SESSION['permisosMod']->w)){
-            echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+            echo '<script>window.location.href="/dashboard"</script>';	
 		}
 
         $this->load->view('layouts/Administrador/header_admin');		

@@ -12,7 +12,7 @@ window.addEventListener('load', function() {
 }, false);
 //insertar producto
 window.addEventListener('load', function() {
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     if (document.querySelector("#formProducto")) {
         let productos = this.document.querySelector("#formProducto");
         productos.onsubmit = function(e) {
@@ -146,7 +146,7 @@ function fntInputFile() {
     inputUploadfile.forEach(function(inputUploadfile) {
         inputUploadfile.addEventListener('change', function() {
           
-            let base_url = 'http://localhost/sitio-keops/';
+            let base_url = '/';
             let idProducto = document.querySelector("#idProducto").value;
             let parentId = this.parentNode.getAttribute("id");
             let idFile = this.getAttribute("id");
@@ -202,7 +202,7 @@ function fntInputFile() {
 $(document).on("click", ".btnVerProducto", function(e) {
     e.preventDefault();
     var idproducto = this.getAttribute("rl");
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     $.ajax({
         type: 'POST',
         url: base_url + 'Productos/getProducto/' + idproducto,
@@ -251,7 +251,7 @@ $(document).on("click", ".btnVerProducto", function(e) {
 $(document).on("click", ".btnEditProducto", function(e) {
     e.preventDefault();
     var idProducto = this.getAttribute("rl");
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     // rowTable = element.parentNode.parentNode.parentNode;
     document.querySelector('#titleModal').innerHTML = "Actualizar Producto";
     document.querySelector('.modal-header').classList.replace("headerRegister", "headerUpdate");
@@ -310,7 +310,7 @@ $(document).on("click", ".btnEditProducto", function(e) {
  /**Eliminar producto */
  $(document).on("click",".btnDelProducto", function(e){
     e.preventDefault();
-      let base_url = 'http://localhost/sitio-keops/';
+      let base_url = '/';
       var id_delete = $(this).attr("rl");    
       
            const swalWithBootstrapButtons = Swal.mixin({
@@ -374,7 +374,7 @@ $(document).on("click", ".btnEditProducto", function(e) {
  function fntDelItem(element){
             let nameImg = document.querySelector(element+' .btnDeleteImage').getAttribute("imgname");
             let idProducto = document.querySelector("#idProducto").value;
-            let base_url = 'http://localhost/sitio-keops/';
+            let base_url = '/';
             let request = (window.XMLHttpRequest) ? new XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
             let ajaxUrl = base_url+'/Productos/delFile'; 
         

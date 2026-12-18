@@ -154,10 +154,10 @@
         if(isset($_SESSION['timeout'])){
             $session_in = time() - $_SESSION['inicio'];
             if($session_in > $inactivo){             
-                  echo '<script>window.location.href="http://localhost/sitio-keops/login/logout"</script>';	
+                  echo '<script>window.location.href="/login/logout"</script>';	
             }
         }else{
-           echo '<script>window.location.href="http://localhost/sitio-keops/login/logout"</script>';	
+           echo '<script>window.location.href="/login/logout"</script>';	
         }
     }
     //meses

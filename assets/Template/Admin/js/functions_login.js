@@ -3,7 +3,7 @@ var divLoading = document.querySelector("#divLoading");
 document.addEventListener('DOMContentLoaded', function() {
     if (document.querySelector("#formLogin")) {
 
-        let base_url = 'http://localhost/sitio-keops/';
+        let base_url = '/';
         let formLogin = document.querySelector("#formLogin");
         formLogin.onsubmit = function(e) {
             e.preventDefault();
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     //resetear password
     if (document.querySelector("#formRecetPass")) {
-        let base_url = 'http://localhost/sitio-keops/';
+        let base_url = '/';
         let formRecetPass = document.querySelector("#formRecetPass");
         formRecetPass.onsubmit = function(e) {
             e.preventDefault();
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     //cambiar password
     if (document.querySelector("#formCambiarPass")) {
-        let base_url = 'http://localhost/sitio-keops/';
+        let base_url = '/';
         let formCambiarPass = document.querySelector("#formCambiarPass");
         formCambiarPass.onsubmit = function(e) {
             e.preventDefault();

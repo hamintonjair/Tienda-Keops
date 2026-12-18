@@ -12,7 +12,7 @@ class Administrador extends CI_Controller
 	   session_start();		 
 	  if(empty($_SESSION['login']))
 	  {
-		echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';				
+		echo '<script>window.location.href="/login"</script>';				
 	  }		
 	   $this->load->model('DashboardModel');
 	  $this->load->model("Helpers");

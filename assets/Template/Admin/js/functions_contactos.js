@@ -1,6 +1,6 @@
 
 function fntViewInfo(idmensaje){ 
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     $.ajax({				
         type: 'POST',
         url: base_url + 'Contactos/getMensaje/'+idmensaje,

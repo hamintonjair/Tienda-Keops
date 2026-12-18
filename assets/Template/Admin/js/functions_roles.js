@@ -4,7 +4,7 @@
       $("#formRol").submit(function(e){
                 e.preventDefault();
 
-      let base_url = 'http://localhost/sitio-keops/';
+      let base_url = '/';
       var strNombre      = $('#txtNombre').val();
       var strDescripcion = $('#txtDescripcion').val();
       var intStatus      = $('#listStatus').val();       
@@ -50,7 +50,7 @@
   /**Editar Roles */
 $(document).on("click",".btnEditRol", function(e){
    e.preventDefault();
-   let base_url = 'http://localhost/sitio-keops/';
+   let base_url = '/';
    var id = $(this).attr("rl");  
    document.querySelector('#update').classList.replace("btn-primary", "btn-info");
 
@@ -105,7 +105,7 @@ $(document).on("click",".btnEditRol", function(e){
  (function($){    
       $("#AddPermisos").submit(function(e){
                 e.preventDefault();
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     var idrol = $('#rol').val();
     var modulo = $('#modulo').val();
     var read =   $("#re:checked").val();         
@@ -182,7 +182,7 @@ $(document).on("click",".btnEditRol", function(e){
 
   $(document).on("click","#ActualizarPermisos", function(e){
               e.preventDefault();
-        let base_url = 'http://localhost/sitio-keops/';
+        let base_url = '/';
         var idrol =  $('#idrol').val();
         var modulo = $('#idmodulo').val();     
         var read =   $("#rea:checked").val();         
@@ -222,7 +222,7 @@ $(document).on("click",".btnEditRol", function(e){
  /**Eliminar Roles */
 $(document).on("click",".btnDelRol", function(e){
       e.preventDefault();
-      let base_url = 'http://localhost/sitio-keops/';
+      let base_url = '/';
       var id_delete = $(this).attr("rl");    
         
       const swalWithBootstrapButtons = Swal.mixin({
@@ -287,7 +287,7 @@ $(document).on("click",".btnDelRol", function(e){
     /**eliminar permisos rol */
 $(document).on("click","#btnDeletePermisos", function(e){
       e.preventDefault();
-      let base_url = 'http://localhost/sitio-keops/';
+      let base_url = '/';
       var id_delete = $(this).attr("href");    
       
       const swalWithBootstrapButtons = Swal.mixin({
@@ -349,7 +349,7 @@ $(document).on("click","#btnDeletePermisos", function(e){
     //Editar Roles
 $(document).on("click",".btnEditPermisos", function(e){
       e.preventDefault();
-      let base_url = 'http://localhost/sitio-keops/';
+      let base_url = '/';
       var id = $(this).attr("rl");  
       document.querySelector('#update').classList.replace("btn-primary", "btn-info");
  
@@ -401,7 +401,7 @@ $(document).on("click",".btnEditPermisos", function(e){
        //update Roles
 $(document).on("click","#update", function(e){
       e.preventDefault();
-      let base_url = 'http://localhost/sitio-keops/';
+      let base_url = '/';
       var edit_actualizar_id = $('#edit_editar_Rol').val();
       var edit_actualizar_nombre = $('#edit_nombre').val();
       var edit_actualizar_descripcion = $('#edit_descripcion').val();

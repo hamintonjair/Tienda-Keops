@@ -9,7 +9,7 @@ class Login extends CI_Controller {
       session_start();    
       if(isset($_SESSION['login']))
       {
-        echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';				
+        echo '<script>window.location.href="/dashboard"</script>';				
       }
       parent:: __construct();
       $this->load->model("UsuariosModel");	
@@ -76,7 +76,7 @@ class Login extends CI_Controller {
     {    
       session_unset();
       session_destroy();      
-      echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';				
+      echo '<script>window.location.href="/login"</script>';				
 
     }
     //reseteando el password
@@ -112,7 +112,7 @@ class Login extends CI_Controller {
                 'asunto'        =>'Recuperar cuenta',
                 'url_recovery'  =>$url_recovery,
                 'empresa'       =>'Tienda Virtual',
-                'web_empresa'   =>'http://localhost/sitio-keops/',
+                'web_empresa'   =>'/',
               );         
 
               if($resultadoUpdate){

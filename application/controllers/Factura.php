@@ -14,7 +14,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
           
 			if(empty($_SESSION['login']))
 			{
-				echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';		
+				echo '<script>window.location.href="/login"</script>';		
 			}
             $this->Helpers->getPermisos(MPEDIDOS);
 		}
@@ -60,7 +60,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 					echo "Dato no válido";
 				}
 			}else{
-				echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';	
+				echo '<script>window.location.href="/login"</script>';	
 				die();
 			}
 		}

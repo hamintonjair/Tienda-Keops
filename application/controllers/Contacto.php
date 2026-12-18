@@ -14,7 +14,7 @@ class Contacto extends CI_Controller {
 	{	
 	    $pageContent = $this->Helpers->getPageRout('contacto');
         if(empty($pageContent)){
-            echo '<script>window.location.href="http://localhost/sitio-keops/"</script>';				
+            echo '<script>window.location.href="/"</script>';				
 
         }else{
 			$contactos['contactos'] =  $pageContent ;

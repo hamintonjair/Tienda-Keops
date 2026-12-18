@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function() {
   (function($){    
     $("#formConfiguracion").submit(function(e){
               e.preventDefault();
-        let base_url = 'http://localhost/sitio-keops/';
+        let base_url = '/';
            let formConfiguracion = document.querySelector("#formConfiguracion");
 
             var Nombre          = $('#Nombre').val();

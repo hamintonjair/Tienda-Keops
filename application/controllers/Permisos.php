@@ -11,7 +11,7 @@ class Permisos extends CI_Controller {
 		session_regenerate_id(true);
         if(empty($_SESSION['login']))
         {
-           echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';				
+           echo '<script>window.location.href="/login"</script>';				
         }	
 		$this->load->model("RolesModel");
 		$this->load->model("PermisosModel");

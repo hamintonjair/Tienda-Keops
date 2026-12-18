@@ -14,7 +14,7 @@ class Error_Page extends CI_Controller {
 		$pageContent = $this->Helpers->getPageRout('not-found');
 
 		if(empty($pageContent)){
-				echo '<script>window.location.href="http://localhost/sitio-keops/"</script>';		
+				echo '<script>window.location.href="/"</script>';		
 		}else{
 
 			$data['page'] = $pageContent;

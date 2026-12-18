@@ -9,7 +9,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 			session_start();          
 			if(empty($_SESSION['login']))
 			{
-                echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';						
+                echo '<script>window.location.href="/login"</script>';						
 			}
             $this->load->model("Helpers");
 			$this->load->model("SuscriptoresModel");
@@ -19,7 +19,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 		public function Suscriptor()
 		{
 			if(empty($_SESSION['permisosMod']->r)){
-                echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';		
+                echo '<script>window.location.href="/dashboard"</script>';		
 			}
 			$suscriptores = $this->SuscriptoresModel->selectSuscriptores();
 		

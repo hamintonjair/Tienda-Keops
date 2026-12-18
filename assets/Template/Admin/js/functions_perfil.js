@@ -8,7 +8,7 @@ function openModalPerfil(){
 (function($){    
   $("#formPerfil").submit(function(e){
             e.preventDefault();
-          let base_url = 'http://localhost/sitio-keops/';
+          let base_url = '/';
           var stridentificacion   = $('#txtIdentificacion').val();
           var strNombre           = $('#txtNombre').val();
           var strApellido         = $('#txtApellido').val();
@@ -77,7 +77,7 @@ function openModalPerfil(){
   //Update datos fiscales 
   $(document).on("click","#formFiscal", function(e){
     e.preventDefault();
-      let base_url = 'http://localhost/sitio-keops/';
+      let base_url = '/';
       var strNit             = $('#txtNit').val();
       var strNombreFiscal    = $('#txtNombreFiscal').val();
       var strDireccionFiscal = $('#txtDireccionFiscal').val();           

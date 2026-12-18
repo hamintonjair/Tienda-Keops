@@ -16,7 +16,7 @@ class Pedidos extends CI_Controller {
 		
 	  if(empty($_SESSION['login']))
 	  {
-		echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';				
+		echo '<script>window.location.href="/login"</script>';				
 	  }	  
 		$this->Helpers->getPermisos(MPEDIDOS);   
 
@@ -25,7 +25,7 @@ class Pedidos extends CI_Controller {
 	public function VerPedidos()
 	{	           
           if(empty($_SESSION['permisosMod']->r)){
-              echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+              echo '<script>window.location.href="/dashboard"</script>';	
           }   
 
 		  $idpersona = "";
@@ -48,11 +48,11 @@ class Pedidos extends CI_Controller {
 	public function orden($idpedido){
 
 		if(!is_numeric($idpedido)){
-			echo '<script>window.location.href="http://localhost/sitio-keops/pedidos"</script>';	
+			echo '<script>window.location.href="/pedidos"</script>';	
 		
 		}
 		if(empty($_SESSION['permisosMod']->r)){
-			echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+			echo '<script>window.location.href="/dashboard"</script>';	
 		}
 		$idpersona = "";
 
@@ -80,7 +80,7 @@ class Pedidos extends CI_Controller {
 	public function transaccion($transaccion){
 
 		if(empty($_SESSION['permisosMod']->r)){
-			echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+			echo '<script>window.location.href="/dashboard"</script>';	
 		}
 		$idpersona = "";
 		if( $_SESSION['userData']->idrol == RCLIENTES ){

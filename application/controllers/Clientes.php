@@ -12,7 +12,7 @@ class Clientes extends CI_Controller
 		
         if(empty($_SESSION['login']))
         {
-          echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';				
+          echo '<script>window.location.href="/login"</script>';				
         }	
         $this->load->model("ClientesModel");
         $this->load->model("UsuariosModel");	
@@ -23,7 +23,7 @@ class Clientes extends CI_Controller
     public function VerClientes()
     {  
           if(empty($_SESSION['permisosMod']->r)){
-              echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+              echo '<script>window.location.href="/dashboard"</script>';	
           }
           $datos = array(
             // 'rol'=>$this->RolesModel->getRoles(),
@@ -104,7 +104,7 @@ class Clientes extends CI_Controller
                                   'password'      =>$password,
                                   'asunto'        =>'Bienvenido a tu tienda en línea',                               
                                   // 'empresa'       =>'Tienda Virtual',
-                                  // 'web_empresa'   =>'http://localhost/sitio-keops/',
+                                  // 'web_empresa'   =>'/',
                                   );
                                   $this->Helpers->sendEmail($dataUsuario,'email_bienvenida');                
 

@@ -3,7 +3,7 @@ var divLoading = document.querySelector("#divLoading");
 let rowTable;
 //trael los datos para el reembolso de paypal
 function fntTransaccion(idtransaccion){
-      let base_url = 'http://localhost/sitio-keops/';
+      let base_url = '/';
     divLoading.style.display = "flex";
     $.ajax({				
         type: 'POST',
@@ -29,7 +29,7 @@ function fntTransaccion(idtransaccion){
 }
 //realizar el reembolso de paypal
 function fntReembolsar(){
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     let idtransaccion = document.querySelector("#idtransaccion").value;
     let observacion = document.querySelector("#txtObservacion").value;
     if(idtransaccion == '' || observacion == ''){
@@ -97,7 +97,7 @@ function fntReembolsar(){
 }
 //mostrar los datos del pedido seleccionado a actualizar
 function fntEditInfo(element,idpedido){
- let base_url = 'http://localhost/sitio-keops/';
+ let base_url = '/';
     var rowTable = element.parentNode.parentNode.parentNode;
 
     divLoading.style.display = "flex";
@@ -123,7 +123,7 @@ function fntEditInfo(element,idpedido){
 }
 //actualizacion informacion de pedidos
 function fntUpdateInfo(){      
-   let base_url = 'http://localhost/sitio-keops/';
+   let base_url = '/';
     let formUpdatePedido = document.querySelector("#formUpdatePedido");
     formUpdatePedido.onsubmit = function(e) {
         e.preventDefault();

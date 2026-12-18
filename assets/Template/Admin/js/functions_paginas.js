@@ -25,7 +25,7 @@ tinymce.init({
 if(document.querySelector("#formPaginas")){
 
     let formPaginas = document.querySelector("#formPaginas");
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     formPaginas.onsubmit = function(e) {
         e.preventDefault();
         let strTitulo = document.querySelector('#txtTitulo').value;
@@ -67,7 +67,7 @@ if(document.querySelector("#formPaginas")){
  if (document.querySelector("#foto")) {
         var foto = document.querySelector("#foto");
         foto.onchange = function(e) {
-            let base_url = 'http://localhost/sitio-keops/';
+            let base_url = '/';
             var uploadFoto = document.querySelector("#foto").value;
             var fileimg = document.querySelector("#foto").files;
             var nav = window.URL || window.webkitURL;
@@ -173,7 +173,7 @@ if(document.querySelector("#formPaginas")){
  /**Eliminar producto */
  $(document).on("click",".btnDelProducto", function(e){
     e.preventDefault();
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
       var id_delete = $(this).attr("rl");    
       
            const swalWithBootstrapButtons = Swal.mixin({
@@ -233,7 +233,7 @@ if(document.querySelector("#formPaginas")){
                })
 });
 function fntDelInfo(idpagina){
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
         confirmButton: 'btn btn-success',

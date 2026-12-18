@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     $("#formFotos").submit(function(e) {
         e.preventDefault();
-        let base_url = 'http://localhost/sitio-keops/';
+        let base_url = '/';
         let formData = new FormData($("#formFotos")[0]);
 
         $.ajax({
@@ -101,7 +101,7 @@ function VerFotos() {
     var btnVerFotos = document.querySelectorAll(".btnVerFotos");
     btnVerFotos.forEach(function(btnVerFotos) {
         btnVerFotos.addEventListener('click', function() {
-            let base_url = 'http://localhost/sitio-keops/';
+            let base_url = '/';
             var idFotos = this.getAttribute("us");
 
             $.ajax({
@@ -135,7 +135,7 @@ function VerFotos() {
 //update fotos
 $(document).on("click", ".btnEditFotos", function(e) {
     e.preventDefault();
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     document.querySelector('#titleModal').innerHTML = "Actualizar Foto";
     document.querySelector('.modal-header').classList.replace("headerRegister", "headerUpdate");
     document.querySelector('#btnActionForm').classList.replace("btn-primary", "btn-info");
@@ -188,7 +188,7 @@ $(document).on("click", ".btnEditFotos", function(e) {
 /**Eliminar FOTOS */
 $(document).on("click", ".btnDelFotos", function(e) {
     e.preventDefault();
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     var idFotos = $(this).attr("rl");
 
     const swalWithBootstrapButtons = Swal.mixin({

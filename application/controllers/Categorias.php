@@ -12,7 +12,7 @@ class Categorias extends CI_Controller {
 
         if(empty($_SESSION['login']))
         {
-           echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';				
+           echo '<script>window.location.href="/login"</script>';				
         }
         $this->load->model("RolesModel");	
         $this->load->model("CategoriasModel");
@@ -24,7 +24,7 @@ class Categorias extends CI_Controller {
     public function VerCategorias()
       {  
           if (empty($_SESSION['permisosMod']->r)){
-              echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+              echo '<script>window.location.href="/dashboard"</script>';	
           }    
 		  $datos = array(            
               'categoria'=>$this->CategoriasModel->listarCategorias()

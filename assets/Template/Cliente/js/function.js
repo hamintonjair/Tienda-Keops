@@ -49,7 +49,7 @@ $('.js-addwish-detail').each(function(){
 //añadir al crro de compra
 $('.js-addcart-detail').each(function(){
 	let nameProduct = $(this).parent().parent().parent().parent().find('.js-name-detail').html();
-	let base_url = 'http://localhost/sitio-keops/';
+	let base_url = '/';
 	let cant = 1;
 	$(this).on('click', function(){
 		let id = this.getAttribute('id');
@@ -161,7 +161,7 @@ if(document.querySelector(".num-product")){
 //registro de clientes
 if(document.querySelector("#formRegister")){
     let formRegister = document.querySelector("#formRegister");
-	let base_url = 'http://localhost/sitio-keops/';
+	let base_url = '/';
     formRegister.onsubmit = function(e) {
         e.preventDefault();
         let strNombre = document.querySelector('#txtNombre').value;
@@ -226,7 +226,7 @@ if(document.querySelector(".methodpago")){
 //eliminar productos del carrito modal
 function fntdelItem(element){
 	//Option 1 = Modal
-	let base_url = 'http://localhost/sitio-keops/';
+	let base_url = '/';
 	//Option 2 = Vista Carrito
 	let option = element.getAttribute("op");
 	let idpr = element.getAttribute("idpr");
@@ -278,7 +278,7 @@ function fntdelItem(element){
 
 //actualizar la cantidad de producto en el carrito
 function fntUpdateCant(pro,cant){
-	let base_url = 'http://localhost/sitio-keops/';
+	let base_url = '/';
 	if(cant <= 0){
 		document.querySelector("#btnComprar").classList.add("notblock");
 	}else{
@@ -356,7 +356,7 @@ function fntViewPago(){
 //comprar contra entrega
 if (document.querySelector("#btnComprar")) {
     let btnPago = document.querySelector("#btnComprar");
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     btnPago.addEventListener('click', async function () { 
 
         let dir = document.querySelector("#txtDireccion").value;
@@ -400,7 +400,7 @@ if (document.querySelector("#btnComprar")) {
 //suscripcion
 if(document.querySelector("#frmSuscripcion")){
 	let frmSuscripcion = document.querySelector("#frmSuscripcion");
-	let base_url = 'http://localhost/sitio-keops/';
+	let base_url = '/';
 	frmSuscripcion.addEventListener('submit',function(e) { 
 		e.preventDefault();
 
@@ -448,7 +448,7 @@ if(document.querySelector("#frmSuscripcion")){
 
 if(document.querySelector("#frmContacto")){
 	let frmContacto = document.querySelector("#frmContacto");
-	let base_url = 'http://localhost/sitio-keops/';
+	let base_url = '/';
 	frmContacto.addEventListener('submit',function(e) { 
 		e.preventDefault();
 

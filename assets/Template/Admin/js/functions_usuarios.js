@@ -7,7 +7,7 @@ window.addEventListener('load', function(){
 (function($){    
   $("#formUsuario").submit(function(e){
             e.preventDefault();
-          let base_url = 'http://localhost/sitio-keops/';
+          let base_url = '/';
           var stridentificacion   = $('#txtIdentificacion').val();
           var strNombre           = $('#txtNombre').val();
           var strApellido         = $('#txtApellido').val();
@@ -65,7 +65,7 @@ function VerUsuario(){
     btnVerUsuario.forEach(function(btnVerUsuario){
       btnVerUsuario.addEventListener('click', function()
       {
-        let base_url = 'http://localhost/sitio-keops/';
+        let base_url = '/';
         var idpersona = this.getAttribute("us");       
 
            $.ajax({
@@ -109,7 +109,7 @@ function VerUsuario(){
 //Editar usuarios
 $(document).on("click",".btnEditUsuario", function(e){
   e.preventDefault();
-  let base_url = 'http://localhost/sitio-keops/';
+  let base_url = '/';
   var idpersona = $(this).attr("rl");  
   document.querySelector('#update').classList.replace("btn-primary", "btn-info");
 
@@ -165,7 +165,7 @@ $(document).on("click",".btnEditUsuario", function(e){
 //update usuarios
 $(document).on("click","#updateUsuario", function(e){
     e.preventDefault();
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     var edit_idUsuario = $('#edit_idUsuario').val();
     var edit_actualizar_identificacion = $('#edit_lisIdentificacion').val();
     var edit_actualizar_nombre = $('#edit_lisNombre').val();
@@ -210,7 +210,7 @@ $(document).on("click","#updateUsuario", function(e){
  /**Eliminar Usuarios */
 $(document).on("click",".btnDelUsuario", function(e){
    e.preventDefault();
-    let base_url = 'http://localhost/sitio-keops/';  
+    let base_url = '/';  
     var id_delete = $(this).attr("rl");    
             
           const swalWithBootstrapButtons = Swal.mixin({

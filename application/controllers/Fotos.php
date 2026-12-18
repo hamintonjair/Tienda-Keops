@@ -16,7 +16,7 @@ class Fotos extends CI_Controller {
 	public function Fotos()
 	{	
         if (empty($_SESSION['permisosMod']->r)){
-            echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+            echo '<script>window.location.href="/dashboard"</script>';	
         }    
         $datos = array(            
             'fotos'=>$this->FotosModel->selectFotos()

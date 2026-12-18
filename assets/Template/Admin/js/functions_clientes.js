@@ -7,7 +7,7 @@ window.addEventListener('load', function(){
 (function($) {
     $("#formCliente").submit(function(e) {
         e.preventDefault();
-        let base_url = 'http://localhost/sitio-keops/';
+        let base_url = '/';
         var stridentificacion = $('#txtIdentificacion').val();
         var strNombre = $('#txtNombre').val();
         var strApellido = $('#txtApellido').val();
@@ -74,7 +74,7 @@ function openModalClientes() {
 function btnVerCliente(){
     var btnVerCliente = document.querySelectorAll(".btnVerCliente");
     btnVerCliente.forEach(function(btnVerCliente){
-        let base_url = 'http://localhost/sitio-keops/';
+        let base_url = '/';
         btnVerCliente.addEventListener('click', function()
         {
             var idpersona = this.getAttribute("us");        
@@ -117,7 +117,7 @@ function btnVerCliente(){
 //Editar cliente
 $(document).on("click",".btnEditCliente", function(e){
     e.preventDefault();
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     var idpersona = $(this).attr("rl");  
    // document.querySelector('#update').classList.replace("btn-primary", "btn-info");
 
@@ -164,7 +164,7 @@ $(document).on("click",".btnEditCliente", function(e){
   //update cliente
 $(document).on("click","#updateCliente", function(e){
     e.preventDefault();
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     var edit_idCliente = $('#edit_idCliente').val();   
     var edit_actualizar_identificacion = $('#edit_Identificacion').val();
     var edit_actualizar_nombre = $('#edit_Nombre').val();
@@ -213,7 +213,7 @@ $(document).on("click","#updateCliente", function(e){
  /**Eliminar cliente */
  $(document).on("click",".btnDelCliente", function(e){
   e.preventDefault();
-  let base_url = 'http://localhost/sitio-keops/';
+  let base_url = '/';
    var id_delete = $(this).attr("rl");    
            
          const swalWithBootstrapButtons = Swal.mixin({

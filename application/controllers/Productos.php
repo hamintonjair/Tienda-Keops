@@ -11,7 +11,7 @@ class Productos extends CI_Controller {
 
         if(empty($_SESSION['login']))
         {
-           echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';				
+           echo '<script>window.location.href="/login"</script>';				
         }
         $this->load->model("RolesModel");	
         $this->load->model("CategoriasModel");
@@ -23,7 +23,7 @@ class Productos extends CI_Controller {
   public function VerProductos()
    {
         if (empty($_SESSION['permisosMod']->r)){
-            echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+            echo '<script>window.location.href="/dashboard"</script>';	
         } 
        $datos = array(            
             'categoria'=>$this->CategoriasModel->listarCategorias(),

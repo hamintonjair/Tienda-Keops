@@ -11,7 +11,7 @@ class Roles extends CI_Controller {
 	     session_regenerate_id(true);
         if(empty($_SESSION['login']))
         {
-           echo '<script>window.location.href="http://localhost/sitio-keops/login"</script>';				
+           echo '<script>window.location.href="/login"</script>';				
         }
 		$this->load->model("RolesModel");
 		$this->load->model("Helpers");
@@ -23,7 +23,7 @@ class Roles extends CI_Controller {
 		// guardamos la consulta en la variable $rol, y los datos son traido del modelo
 		
 		if (empty($_SESSION['permisosMod']->r)){
-				echo '<script>window.location.href="http://localhost/sitio-keops/dashboard"</script>';	
+				echo '<script>window.location.href="/dashboard"</script>';	
 		} 
 		 $datos = array(
 		      'rol'=>$this->RolesModel->listarRoles()

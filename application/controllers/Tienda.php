@@ -74,7 +74,7 @@ class Tienda extends CI_Controller
 	{
 
 		if (empty($_SESSION['arrCarrito'])) {
-			echo '<script>window.location.href="http://localhost/sitio-keops/"</script>';
+			echo '<script>window.location.href="/"</script>';
 		}
 		$this->load->view('layouts/Principal/header');
 		$this->load->view('layouts/Principal/Carrito/modalCarrito');
@@ -85,7 +85,7 @@ class Tienda extends CI_Controller
 	public function Categoria($id, $ruta, $pagina = null)
 	{
 		if (empty($id)) {
-			echo '<script>window.location.href="http://localhost/sitio-keops/"</script>';
+			echo '<script>window.location.href="/"</script>';
 		} else {
 			// $pagina =  1;	
 
@@ -127,7 +127,7 @@ class Tienda extends CI_Controller
 
 		if (empty($productosT)) {
 
-			echo '<script>window.location.href="http://localhost/sitio-keops/"</script>';
+			echo '<script>window.location.href="/"</script>';
 		} else {
 			for ($i = 0; $i < count($productosT); $i++) {
 
@@ -511,7 +511,7 @@ class Tienda extends CI_Controller
 	{
 
 		if (empty($_SESSION['arrCarrito'])) {
-			echo '<script>window.location.href="http://localhost/sitio-keops/"</script>';
+			echo '<script>window.location.href="/"</script>';
 		}
 		if (isset($_SESSION['login'])) {
 
@@ -783,7 +783,7 @@ class Tienda extends CI_Controller
 	{
 
 		if (empty(($_SESSION['dataorden']))) {
-			echo '<script>window.location.href="http://localhost/sitio-keops/"</script>';
+			echo '<script>window.location.href="/"</script>';
 		} else {
 			$dataorden = $_SESSION['dataorden'];
 			$idpedido = openssl_decrypt($dataorden['orden'], METHODENCRIPT, KEY);
@@ -828,7 +828,7 @@ class Tienda extends CI_Controller
 	{
 
 		if (empty($_REQUEST['s'])) {
-			echo '<script>window.location.href="http://localhost/sitio-keops/"</script>';
+			echo '<script>window.location.href="/"</script>';
 		} else {
 			$busqueda = $this->Helpers->strClean($_REQUEST['s']);
 		}

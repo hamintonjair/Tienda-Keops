@@ -21,7 +21,7 @@ var divLoading = document.querySelector("#divLoading");
 
 //pagos por mes y año
 function fntSearchPagos(){
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     let fecha = document.querySelector(".pagoMes").value;
     if(fecha == ""){
         MostrarAlertaAlert("", "Seleccione mes y año" , "error");
@@ -52,7 +52,7 @@ function fntSearchPagos(){
 //ventas por dia
 function fntSearchVMes(){
     let fecha = document.querySelector(".ventasMes").value;
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     if(fecha == ""){
         MostrarAlertaAlert("", "Seleccione mes y año" , "error");
         return false;
@@ -79,7 +79,7 @@ function fntSearchVMes(){
 //ventas por año
 function fntSearchVAnio(){
     let anio = document.querySelector(".ventasAnio").value;
-    let base_url = 'http://localhost/sitio-keops/';
+    let base_url = '/';
     if(anio == ""){
         MostrarAlertaAlert("", "Ingrese año " , "error");
         return false;
