@@ -112,7 +112,7 @@
 			<div class="p-t-40">
 				<p class="stext-107 cl6 txt-center">
 					<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-					 <small> <?=   $N_empresa ; ?> | Copyright © <?php echo date("Y"); ?> Todos los derechos reservados • <a href="https://developer-jojama.onrender.com/" target="_blank" rel="noopener noreferrer" style="color:#F05A37;font-weight:bold;">Developer Jojama — Visite mi página web</a></small>
+					 <small> <?=   $N_empresa ; ?> | Copyright © <?php echo date("Y"); ?> Todos los derechos reservados • <a href="https://dev-jojama.onrender.com/" target="_blank" rel="noopener noreferrer" style="color:#F05A37;font-weight:bold;">Developer Jojama — Visite mi página web</a></small>
 					<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
 				</p>
 			</div>
