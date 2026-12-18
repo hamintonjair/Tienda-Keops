@@ -61,6 +61,10 @@
             
         </form>
       </div>
+      <div class="text-center mt-3" style="font-size:12px;color:#fff;">
+        Copyright &copy; <?php echo date("Y"); ?> Todos los derechos reservados •
+        <a href="https://developer-jojama.onrender.com" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-weight:bold;">Developer Jojama — Visite mi página web</a>
+      </div>
     </section>
     <!-- Essential javascripts for application to work-->
     <script src="<?php echo base_url(); ?>assets/Template/Admin/js/jquery-3.3.1.min.js"></script>
