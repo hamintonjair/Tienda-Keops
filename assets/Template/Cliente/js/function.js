@@ -66,9 +66,24 @@ $('.js-addcart-detail').each(function(){
 			return;
 		} 	
 	
+	    let talla = '';
+	    let color = '';
+	    if(document.querySelector('#selected-talla')){
+	    	talla = (document.querySelector('#selected-talla').value || '').trim();
+	    	if(talla === ''){
+	    		MostrarAlertaAlert("Atención", "Por favor seleccione una talla antes de agregar al carrito.", "warning");
+	    		return;
+	    	}
+	    }
+	    if(document.querySelector('#selected-color')){
+	    	color = (document.querySelector('#selected-color').value || '').trim();
+	    }
+
 	    let formData = new FormData();
 	    formData.append('id',id);
 	    formData.append('cant',cant);
+	    if(talla !== '') formData.append('talla', talla);
+	    if(color !== '') formData.append('color', color);
 		$.ajax({
 			type: 'POST',
 			url: base_url + 'Tienda/addCarrito',
@@ -89,7 +104,7 @@ $('.js-addcart-detail').each(function(){
 						element.setAttribute("data-notify",data.cantCarrito)
 					}); 
 
-					MostrarSuccess(nameProduct, "¡Se agrego al corrito!", "success");
+					MostrarSuccess(nameProduct, "¡Se agregó al carrito!", "success");
 				} else {
 					//aqui se modifico
 					const cants = document.querySelectorAll(".cantCarrito");

@@ -100,7 +100,150 @@
 
 						<p class="stext-102 cl3 p-t-23" >
 					    	<?= $productosT[$i]->descripcion; ?>
-						</p>					
+						</p>
+						<?php
+						// Detectar variantes de Color y Talla desde la descripción HTML del producto
+						$variantesColorTalla = array();
+						$tallasSueltas = array();
+						$descHtml = isset($productosT[$i]->descripcion) ? $productosT[$i]->descripcion : '';
+						if (!empty($descHtml) && stripos($descHtml, '<table') !== false && class_exists('DOMDocument')) {
+							$dom = new DOMDocument();
+							libxml_use_internal_errors(true);
+							$dom->loadHTML('<?xml encoding="utf-8" ?>' . $descHtml);
+							libxml_clear_errors();
+							$rows = $dom->getElementsByTagName('tr');
+							$colorIdx = -1;
+							$tallaIdx = -1;
+							foreach ($rows as $rIdx => $tr) {
+								$cells = array();
+								foreach ($tr->childNodes as $node) {
+									if ($node->nodeType === XML_ELEMENT_NODE && in_array(strtolower($node->nodeName), array('td', 'th'))) {
+										$cells[] = trim(preg_replace('/\s+/', ' ', $node->textContent));
+									}
+								}
+								if (empty($cells)) continue;
+								if ($rIdx === 0) {
+									foreach ($cells as $cIdx => $txt) {
+										if (stripos($txt, 'color') !== false) $colorIdx = $cIdx;
+										if (stripos($txt, 'talla') !== false) $tallaIdx = $cIdx;
+									}
+									continue;
+								}
+								if ($tallaIdx >= 0 && isset($cells[$tallaIdx])) {
+									$rawTallas = array_values(array_filter(array_map('trim', explode(',', $cells[$tallaIdx]))));
+									if (!empty($rawTallas)) {
+										if ($colorIdx >= 0 && !empty($cells[$colorIdx])) {
+											$variantesColorTalla[$cells[$colorIdx]] = $rawTallas;
+										} else {
+											$tallasSueltas = array_values(array_unique(array_merge($tallasSueltas, $rawTallas)));
+										}
+									}
+								}
+							}
+						} elseif (!empty($descHtml) && preg_match('/tallas?\s*[:\-]\s*([a-zA-Z0-9,\s\/]+)/i', strip_tags($descHtml), $tm)) {
+							$tallasSueltas = array_values(array_filter(array_map('trim', explode(',', $tm[1]))));
+						}
+						$tieneVariantes = !empty($variantesColorTalla) || !empty($tallasSueltas);
+						if ($tieneVariantes) {
+							$coloresLista = array_keys($variantesColorTalla);
+							$colorInicial = !empty($coloresLista) ? $coloresLista[0] : '';
+							$tallasIniciales = !empty($coloresLista) ? $variantesColorTalla[$colorInicial] : $tallasSueltas;
+						?>
+						<div class="p-t-15 p-b-15" id="bloqueVariantesProducto" data-variantes='<?= htmlspecialchars(json_encode($variantesColorTalla, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8'); ?>'>
+							<?php if (!empty($coloresLista)) { ?>
+							<div class="m-b-12">
+								<label class="stext-102 cl2 d-block m-b-6" style="font-weight:700;">Color:</label>
+								<div class="d-flex flex-wrap" id="selectorColores" style="gap:8px;">
+									<?php foreach ($coloresLista as $idxC => $colNombre) { ?>
+									<button type="button" class="btn-variante-color <?= $idxC === 0 ? 'active' : '' ?>" data-color="<?= htmlspecialchars($colNombre, ENT_QUOTES, 'UTF-8'); ?>"
+										style="padding:5px 14px;border-radius:20px;border:1.5px solid <?= $idxC === 0 ? '#d9741d' : '#d1d5db' ?>;background:<?= $idxC === 0 ? '#d9741d' : '#fff' ?>;color:<?= $idxC === 0 ? '#fff' : '#333' ?>;font-size:13px;font-weight:600;cursor:pointer;">
+										<?= htmlspecialchars($colNombre, ENT_QUOTES, 'UTF-8'); ?>
+									</button>
+									<?php } ?>
+								</div>
+								<input type="hidden" id="selected-color" value="<?= htmlspecialchars($colorInicial, ENT_QUOTES, 'UTF-8'); ?>">
+							</div>
+							<?php } ?>
+							<div>
+								<label class="stext-102 cl2 d-block m-b-6" style="font-weight:700;">Selecciona tu Talla: <span style="color:#d9741d;">*</span></label>
+								<div class="d-flex flex-wrap" id="selectorTallas" style="gap:8px;">
+									<?php foreach ($tallasIniciales as $idxT => $tallaVal) { ?>
+									<button type="button" class="btn-variante-talla <?= $idxT === 0 ? 'active' : '' ?>" data-talla="<?= htmlspecialchars($tallaVal, ENT_QUOTES, 'UTF-8'); ?>"
+										style="min-width:42px;padding:6px 12px;border-radius:8px;border:1.5px solid <?= $idxT === 0 ? '#d9741d' : '#d1d5db' ?>;background:<?= $idxT === 0 ? '#d9741d' : '#fff' ?>;color:<?= $idxT === 0 ? '#fff' : '#333' ?>;font-size:13px;font-weight:700;cursor:pointer;">
+										<?= htmlspecialchars($tallaVal, ENT_QUOTES, 'UTF-8'); ?>
+									</button>
+									<?php } ?>
+								</div>
+								<input type="hidden" id="selected-talla" value="<?= !empty($tallasIniciales) ? htmlspecialchars($tallasIniciales[0], ENT_QUOTES, 'UTF-8') : ''; ?>">
+							</div>
+						</div>
+						<script>
+						document.addEventListener('DOMContentLoaded', function() {
+							var bloque = document.getElementById('bloqueVariantesProducto');
+							if (!bloque) return;
+							var mapa = {};
+							try { mapa = JSON.parse(bloque.getAttribute('data-variantes') || '{}'); } catch (e) {}
+
+							function bindTallaClicks() {
+								var btns = document.querySelectorAll('.btn-variante-talla');
+								btns.forEach(function(btn) {
+									btn.addEventListener('click', function() {
+										btns.forEach(function(b) {
+											b.classList.remove('active');
+											b.style.borderColor = '#d1d5db';
+											b.style.background = '#fff';
+											b.style.color = '#333';
+										});
+										this.classList.add('active');
+										this.style.borderColor = '#d9741d';
+										this.style.background = '#d9741d';
+										this.style.color = '#fff';
+										var inp = document.getElementById('selected-talla');
+										if (inp) inp.value = this.getAttribute('data-talla') || '';
+									});
+								});
+							}
+							bindTallaClicks();
+
+							var colorBtns = document.querySelectorAll('.btn-variante-color');
+							colorBtns.forEach(function(cBtn) {
+								cBtn.addEventListener('click', function() {
+									colorBtns.forEach(function(b) {
+										b.classList.remove('active');
+										b.style.borderColor = '#d1d5db';
+										b.style.background = '#fff';
+										b.style.color = '#333';
+									});
+									this.classList.add('active');
+									this.style.borderColor = '#d9741d';
+									this.style.background = '#d9741d';
+									this.style.color = '#fff';
+									var col = this.getAttribute('data-color') || '';
+									var inpCol = document.getElementById('selected-color');
+									if (inpCol) inpCol.value = col;
+
+									var tallas = mapa[col] || [];
+									var cont = document.getElementById('selectorTallas');
+									if (cont) {
+										cont.innerHTML = '';
+										tallas.forEach(function(t, idx) {
+											var b = document.createElement('button');
+											b.type = 'button';
+											b.className = 'btn-variante-talla' + (idx === 0 ? ' active' : '');
+											b.setAttribute('data-talla', t);
+											b.textContent = t;
+											b.style.cssText = 'min-width:42px;padding:6px 12px;border-radius:8px;border:1.5px solid ' + (idx === 0 ? '#d9741d' : '#d1d5db') + ';background:' + (idx === 0 ? '#d9741d' : '#fff') + ';color:' + (idx === 0 ? '#fff' : '#333') + ';font-size:13px;font-weight:700;cursor:pointer;';
+											cont.appendChild(b);
+										});
+										var inpT = document.getElementById('selected-talla');
+										if (inpT) inpT.value = tallas.length ? tallas[0] : '';
+										bindTallaClicks();
+									}
+								});
+							});
+						});
+						</script>
+						<?php } ?>					
 		               <?php if($productosT[$i]->nombre != "Internet" && $productosT[$i]->nombre != "internet" &&
 					    $productosT[$i]->nombre != "Servicio de Internet" && $productosT[$i]->nombre != "Servicios de Internet" &&
 						$productosT[$i]->nombre != "servicio de internet" && $productosT[$i]->nombre != "servicios de internet") { ; ?>

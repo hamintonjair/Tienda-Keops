@@ -280,10 +280,23 @@ class Tienda extends CI_Controller
 						}
 					}
 					if (!empty($arrInfoProducto)) {
+						$tallaSel = trim((string) $this->input->post('talla'));
+						$colorSel = trim((string) $this->input->post('color'));
+						$etiquetaVariante = '';
+						if ($colorSel !== '' && $tallaSel !== '') {
+							$etiquetaVariante = ' (' . $colorSel . ' - Talla ' . $tallaSel . ')';
+						} elseif ($tallaSel !== '') {
+							$etiquetaVariante = ' (Talla ' . $tallaSel . ')';
+						} elseif ($colorSel !== '') {
+							$etiquetaVariante = ' (' . $colorSel . ')';
+						}
+						$nombreConVariante = $nombre . $etiquetaVariante;
 
 						$arrProducto = [
 							'idproducto' => $idproducto,
-							'producto' => $nombre,
+							'producto' => $nombreConVariante,
+							'talla' => $tallaSel,
+							'color' => $colorSel,
 							'cantidad' => $cantidad,
 							'precio' => $precio,
 							'imagen' => $images,
@@ -297,7 +310,7 @@ class Tienda extends CI_Controller
 							//condicional para añadir la cantidad al producto si le damos añadir varias veces
 							for ($pr = 0; $pr < count($arrCarrito); $pr++) {
 
-								if ($arrCarrito[$pr]['idproducto'] == $idproducto) {
+								if ($arrCarrito[$pr]['idproducto'] == $idproducto && $arrCarrito[$pr]['producto'] == $nombreConVariante) {
 									$arrCarrito[$pr]['cantidad'] += $cantidad;
 									$on = false;
 								}
