@@ -90,12 +90,55 @@ document.addEventListener('DOMContentLoaded', function() {
 	 paypal.Buttons().render('#paypal-btn-container');
 </script> -->
 	<!-- breadcrumb -->
-<!-- Modal -->
+<!-- Modal Términos y Condiciones -->
+<style>
+  #modalTermino, #modalTerminos {
+    z-index: 2050 !important;
+    background: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(2px);
+  }
+  #modalTermino .modal-dialog, #modalTerminos .modal-dialog {
+    margin: 5.5rem auto 2rem auto;
+    max-width: 760px;
+  }
+  #modalTermino .modal-content, #modalTerminos .modal-content {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  }
+  #modalTermino .modal-body, #modalTerminos .modal-body {
+    padding: 24px 30px;
+    max-height: 62vh;
+    overflow-y: auto;
+    line-height: 1.7;
+    color: #374151;
+    font-size: 14px;
+  }
+  #modalTermino .page-content ol,
+  #modalTermino .page-content ul,
+  #modalTerminos .page-content ol,
+  #modalTerminos .page-content ul {
+    padding-left: 22px;
+    margin-bottom: 12px;
+  }
+  #modalTermino .page-content li,
+  #modalTerminos .page-content li {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #111827;
+  }
+  #modalTermino .page-content p,
+  #modalTerminos .page-content p {
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+</style>
 <div class="modal fade" id="modalTermino" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">	<?= $tituloTerminos  ?></h5>
+        <h5 class="modal-title"><i class="fa fa-file-text-o mr-2"></i><?= $tituloTerminos  ?></h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -106,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function() {
         	</div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-primary" style="background:#d9741d;border-color:#d9741d;" data-dismiss="modal">Entendido, cerrar</button>
       </div>
     </div>
   </div>
