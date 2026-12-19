@@ -237,26 +237,32 @@ document.addEventListener('DOMContentLoaded', function() {
 						  	<br>
 						  	<form id="formRegister"> 
 						 		<div class="row">
+									<div class="col col-md-12 form-group">
+										<label for="txtIdentificacion">Cédula / Identificación <span class="text-danger">*</span></label>
+										<input type="text" class="form-control valid validNumber" id="txtIdentificacion" name="txtIdentificacion" placeholder="Número de documento" required="" onkeypress="return controlTag(event);">
+									</div>
+						 		</div>
+						 		<div class="row">
 									<div class="col col-md-6 form-group">
-										<label for="txtNombre">Nombres</label>
+										<label for="txtNombre">Nombres <span class="text-danger">*</span></label>
 										<input type="text" class="form-control valid validText" id="txtNombre" name="txtNombre" required="">
 									</div>
 									<div class="col col-md-6 form-group">
-										<label for="txtApellido">Apellidos</label>
+										<label for="txtApellido">Apellidos <span class="text-danger">*</span></label>
 										<input type="text" class="form-control valid validText" id="txtApellido" name="txtApellido" required="">
 									</div>
 						 		</div>
 						 		<div class="row">
 									<div class="col col-md-6 form-group">
-										<label for="txtTelefono">Teléfono</label>
+										<label for="txtTelefono">Teléfono <span class="text-danger">*</span></label>
 										<input type="text" class="form-control valid validNumber" id="txtTelefono" name="txtTelefono" required="" onkeypress="return controlTag(event);">
 									</div>
 									<div class="col col-md-6 form-group">
-										<label for="txtEmailCliente">Email</label>
+										<label for="txtEmailCliente">Email <span class="text-danger">*</span></label>
 										<input type="email" class="form-control valid validEmail" id="txtEmailCliente" name="txtEmailCliente" required="">
 									</div>
 						 		</div>
-								<button type="submit" class="btn btn-primary">Regístrate</button>
+								<button type="submit" class="btn btn-primary" style="background:#d9741d;border-color:#d9741d;">Regístrate</button>
 						 	</form>
 						  </div>
 						</div>

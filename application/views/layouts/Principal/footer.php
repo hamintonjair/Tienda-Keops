@@ -159,7 +159,7 @@
 	<script src="<?php echo base_url(); ?>assets/Template/Cliente/assets2/vendor/perfect-scrollbar/perfect-scrollbar.min.js"></script>
 <!--===============================================================================================-->
 	<script src="<?php echo base_url(); ?>assets/Template/Cliente/assets2/js/main.js"></script>
-	<script src="<?php echo base_url(); ?>assets/Template/Cliente/js/function.js?v=20261219b"></script>
+	<script src="<?php echo base_url(); ?>assets/Template/Cliente/js/function.js?v=20261219c"></script>
 	<script type="text/javascript" src="<?php echo base_url(); ?>assets/libreria/sweetalert2/dist/sweetalert2.min.js"></script>
 	<script src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_admin.js"></script>
 	<script src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_login.js"></script>

@@ -179,14 +179,16 @@ if(document.querySelector("#formRegister")){
 	let base_url = '/';
     formRegister.onsubmit = function(e) {
         e.preventDefault();
-        let strNombre = document.querySelector('#txtNombre').value;
-        let strApellido = document.querySelector('#txtApellido').value;
-        let strEmail = document.querySelector('#txtEmailCliente').value;
-        let intTelefono = document.querySelector('#txtTelefono').value;
+        let elIdent = document.querySelector('#txtIdentificacion');
+        let strIdentificacion = elIdent ? elIdent.value.trim() : '';
+        let strNombre = document.querySelector('#txtNombre').value.trim();
+        let strApellido = document.querySelector('#txtApellido').value.trim();
+        let strEmail = document.querySelector('#txtEmailCliente').value.trim();
+        let intTelefono = document.querySelector('#txtTelefono').value.trim();
 
-        if(strApellido == '' || strNombre == '' || strEmail == '' || intTelefono == '' )
+        if(strIdentificacion == '' || strApellido == '' || strNombre == '' || strEmail == '' || intTelefono == '' )
         {
-            swal("Atención", "Todos los campos son obligatorios." , "error");
+            MostrarAlertaAlert("Atención", "Todos los campos son obligatorios." , "error");
             return false;
         }
 
@@ -199,6 +201,7 @@ if(document.querySelector("#formRegister")){
         } 
         divLoading.style.display = "flex";
         let formData = new FormData(formRegister);
+        let redirectUrl = formRegister.getAttribute('data-redirect');
 
 		$.ajax({
 			type: 'POST',
@@ -210,7 +213,18 @@ if(document.querySelector("#formRegister")){
 			success: function(data) {
 				if(data.status)
                 {
-                    window.location.reload(false);
+                    if (redirectUrl) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: '¡Cuenta creada!',
+                            text: 'Revisa tu correo con tu contraseña temporal. Te recomendamos cambiarla en tu perfil.',
+                            confirmButtonColor: '#d9741d'
+                        }).then(function() {
+                            window.location.href = redirectUrl;
+                        });
+                    } else {
+                        window.location.reload(false);
+                    }
                 }else{
                     MostrarAlertaAlert("Error", data.msg , "error");
                 }

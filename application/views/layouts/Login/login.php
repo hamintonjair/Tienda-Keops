@@ -53,8 +53,12 @@
             </div>
           </div>
           <div id="alertLogin" class="text-center"></div>
-          <div class="form-group btn-container">
+          <div class="form-group btn-container mb-2">
             <button type="submit" class="btn btn-primary btn-block" style="background:#d9741d;border-color:#d9741d;"><i class="fa fa-sign-in-alt"></i> INICIAR SESIÓN</button>           
+          </div>
+          <div class="text-center mt-2" style="font-size:13px;">
+            <span class="text-muted">¿Eres cliente nuevo?</span>
+            <a href="<?php echo base_url(); ?>tienda/crearCuenta" style="color:#d9741d;font-weight:600;text-decoration:underline;">Crear cuenta</a>
           </div>              
         </form class="forget-form">        
         <form class="forget-form" id="formRecetPass" name="formRecetPass" action="">
@@ -138,7 +142,7 @@
       color: #111;
     }
     .login-content .login-box {
-      min-height: 455px !important;
+      min-height: 495px !important;
     }
     #divLoading{
       position: absolute;

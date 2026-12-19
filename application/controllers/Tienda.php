@@ -539,32 +539,56 @@ class Tienda extends CI_Controller
 		$this->load->view('layouts/Principal/footer');
 	}
 
+	//vista independiente para crear cuenta solo para clientes
+	public function crearCuenta()
+	{
+		if (isset($_SESSION['login'])) {
+			header('Location: ' . base_url() . 'dashboard');
+			exit;
+		}
+		$this->load->view('layouts/Principal/header');
+		$this->load->view('layouts/Principal/Carrito/modalCarrito');
+		$this->load->view('layouts/Principal/Carrito/RegistroCliente');
+		$this->load->view('layouts/Principal/footer');
+	}
+
 	//insert cliente
 	public function registro()
 	{
 		ob_start();
 		if ($this->input->is_ajax_request()) {
 
-			if (empty($nombre = $this->input->post("txtNombre")) || empty($apellido = $this->input->post("txtApellido")) || empty($telefono = $this->input->post("txtTelefono")) || empty($email = $this->input->post("txtEmailCliente"))) {
+			if (
+				empty($this->input->post("txtIdentificacion")) ||
+				empty($this->input->post("txtNombre")) ||
+				empty($this->input->post("txtApellido")) ||
+				empty($this->input->post("txtTelefono")) ||
+				empty($this->input->post("txtEmailCliente"))
+			) {
 				$respuesta = array('status' => false, 'msg' => 'Todos los campos son obligatorios.');
 			} else {
+				$identificacion = trim($this->Helpers->strClean($this->input->post("txtIdentificacion")));
 				$nombre = ucwords($this->Helpers->strClean($this->input->post("txtNombre")));
 				$apellido = ucwords($this->Helpers->strClean($this->input->post("txtApellido")));
 				$telefono = intval($this->Helpers->strClean($this->input->post("txtTelefono")));
 				$email = strtolower($this->Helpers->strClean($this->input->post("txtEmailCliente")));
 
-				$intTipoId = 3;
+				$intTipoId = 3; // Siempre rol Cliente
 
 				$responseEmail = $this->UsuariosModel->ValidarEmail($email);
+				$existeCedula = $this->db->where('identificacion', $identificacion)->where('status !=', 0)->count_all_results('persona') > 0;
 
 				if ($responseEmail == true) {
 					$respuesta = array('status' => false, 'msg' => '¡Atención! el email ya existe, ingrese otro.');
+				} elseif ($existeCedula) {
+					$respuesta = array('status' => false, 'msg' => '¡Atención! la cédula/identificación ya está registrada.');
 				} else {
 					//se genera el password si viene vacio de lo contrario se encripta
 					$password = $this->Helpers->passGenerator();
 					$passwordEncript =  hash("SHA256", $password);
 
 					$datos = array(
+						"identificacion"  => $identificacion,
 						"nombres"         => $nombre,
 						"apellidos"       => $apellido,
 						"telefono"        => $telefono,
