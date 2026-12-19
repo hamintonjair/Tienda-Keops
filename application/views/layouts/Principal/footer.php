@@ -144,7 +144,7 @@
 	<script src="<?php echo base_url(); ?>assets/Template/Cliente/assets2/vendor/daterangepicker/daterangepicker.js"></script>
 <!--===============================================================================================-->
 	<script src="<?php echo base_url(); ?>assets/Template/Cliente/assets2/vendor/slick/slick.min.js"></script>
-	<script src="js/slick-custom.js"></script>
+	<script src="<?php echo base_url(); ?>assets/Template/Cliente/assets2/js/slick-custom.js"></script>
 <!--===============================================================================================-->
 	<script src="<?php echo base_url(); ?>assets/Template/Cliente/assets2/vendor/parallax100/parallax100.js"></script>
 	<!--===============================================================================================-->

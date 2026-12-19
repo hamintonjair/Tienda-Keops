@@ -103,10 +103,7 @@
 <link href="<?php echo base_url(); ?>assets/Template/Cliente/assets3/css/style.css" rel="stylesheet" type="text/css">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800" rel="stylesheet" type="text/css">
-
-<!-- scrip para el boot -->
-<script src="//code.tidio.co/vw9yuo4tna30onzfevbexk98wfe8npjs.js" async></script>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800" rel="stylesheet" type="text/css">
 
 <script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
 <script src="<?php echo base_url(); ?>assets/Template/Cliente/assets3/js/jquery.min.js"></script>

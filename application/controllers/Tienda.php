@@ -605,6 +605,7 @@ class Tienda extends CI_Controller
 	//procesar ventas
 	public function procesarVenta()
 	{
+		ob_start();
 
 		$empresa = $this->ConfiguracionModel->getEmpresa();
 		$costo_evioU =  $empresa[0]->costo_evio;
@@ -667,7 +668,10 @@ class Tienda extends CI_Controller
 						'emailCopia' => $email_pedido,
 					);
 
-					$this->Helpers->sendEmailPedido($dataEmailOrden, $infoOrden, "email_notificacion_orden");
+					try {
+						@$this->Helpers->sendEmailPedido($dataEmailOrden, $infoOrden, "email_notificacion_orden");
+					} catch (\Throwable $e) {
+					}
 
 					// Verifica que $idPedido no sea nulo antes de pasarlo a openssl_encrypt
 					if (!is_null($idPedido)) {
@@ -742,7 +746,10 @@ class Tienda extends CI_Controller
 									'emailCopia' => $email_pedido,
 								);
 
-								$this->Helpers->sendEmailPedido($dataEmailOrden,	$infoOrden, "email_notificacion_orden");
+								try {
+									@$this->Helpers->sendEmailPedido($dataEmailOrden, $infoOrden, "email_notificacion_orden");
+								} catch (\Throwable $e) {
+								}
 
 								$orden = openssl_encrypt($idPedido, METHODENCRIPT, KEY);
 								$transaccion = openssl_encrypt($idtransaccionpaypal, METHODENCRIPT, KEY);
@@ -773,6 +780,10 @@ class Tienda extends CI_Controller
 			}
 
 
+			while (ob_get_level() > 0) {
+				ob_end_clean();
+			}
+			header('Content-Type: application/json; charset=utf-8');
 			echo json_encode($arrResponse, JSON_UNESCAPED_UNICODE);
 
 			die();

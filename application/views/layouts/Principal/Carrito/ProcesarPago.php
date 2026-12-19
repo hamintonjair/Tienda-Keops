@@ -35,7 +35,10 @@ if(empty($conten )){
 ">
 </script>
 <script>
-
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof paypal === 'undefined' || !document.getElementById('paypal-btn-container')) {
+    return;
+  }
   paypal.Buttons({
     createOrder: function(data, actions) {
       // Set up the transaction
@@ -81,6 +84,7 @@ if(empty($conten )){
 	    });
 	 }
   }).render('#paypal-btn-container');
+});
 </script>
 <!-- <script>
 	 paypal.Buttons().render('#paypal-btn-container');
