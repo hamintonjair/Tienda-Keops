@@ -1,9 +1,35 @@
 <style>  
     #img{
-           width: 100px;
-           height: 50px;          
+           max-width: 150px;
+           max-height: 65px;
+           width: auto;
+           height: auto;
+           object-fit: contain;
        }
-
+    .timeline-envio {
+           border-left: 3px solid #d9741d;
+           margin-left: 10px;
+           padding-left: 20px;
+       }
+    .timeline-envio-item {
+           position: relative;
+           background: #fff;
+           border: 1px solid #e5e7eb;
+           border-radius: 8px;
+           padding: 14px 16px;
+           margin-bottom: 14px;
+       }
+    .timeline-envio-dot {
+           position: absolute;
+           left: -29px;
+           top: 16px;
+           width: 15px;
+           height: 15px;
+           border-radius: 50%;
+           background: #d9741d;
+           border: 3px solid #fff;
+           box-shadow: 0 0 0 2px #d9741d;
+       }
 </style>
 <main class="app-content">
   <div class="app-title">
@@ -163,9 +189,142 @@
             </div>
           </div>
           <div class="row d-print-none mt-2">
-            <div class="col-12 text-right"><a class="btn btn-primary" href="javascript:window.print('#sPedido');" ><i class="fa fa-print"></i> Imprimir</a></div>
+            <div class="col-12 text-right"><a class="btn btn-primary" style="background:#d9741d;border-color:#d9741d;" href="javascript:window.print('#sPedido');" ><i class="fa fa-print"></i> Imprimir</a></div>
           </div>
         </section>
+
+        <?php
+          $esAdmin = isset($_SESSION['userData']) && $_SESSION['userData']->idrol != RCLIENTES;
+          $listaSeg = isset($seguimientos) ? $seguimientos : array();
+          $ultimoSeg = !empty($listaSeg) ? $listaSeg[0] : null;
+        ?>
+        <div class="mt-4 pt-3 border-top d-print-none">
+          <h4 class="mb-3" style="color:#4a2508;"><i class="fa fa-truck mr-2" style="color:#d9741d;"></i>Seguimiento de Envío y Novedades</h4>
+
+          <?php if ($esAdmin) { ?>
+          <div class="card mb-4" style="border-color:#fed7aa;background:#fffbf5;">
+            <div class="card-header font-weight-bold text-white" style="background:#d9741d;">
+              <i class="fa fa-plus-circle mr-1"></i> Registrar envío, guía o novedad de transportadora (notifica automáticamente al cliente por correo)
+            </div>
+            <div class="card-body">
+              <form id="formSeguimientoEnvio">
+                <input type="hidden" name="pedidoid" value="<?= $orden->idpedido; ?>">
+                <div class="form-row">
+                  <div class="form-group col-md-4">
+                    <label for="transportadora">Transportadora</label>
+                    <input type="text" id="transportadora" name="transportadora" class="form-control" list="listaTransportadoras"
+                      value="<?= $ultimoSeg ? htmlspecialchars($ultimoSeg->transportadora, ENT_QUOTES, 'UTF-8') : ''; ?>"
+                      placeholder="Ej: Servientrega, Coordinadora, Interrapidísimo">
+                    <datalist id="listaTransportadoras">
+                      <option value="Servientrega">
+                      <option value="Coordinadora">
+                      <option value="Interrapidísimo">
+                      <option value="Envía">
+                      <option value="TCC">
+                      <option value="Deprisa">
+                      <option value="Mensajería Local">
+                    </datalist>
+                  </div>
+                  <div class="form-group col-md-4">
+                    <label for="numero_guia">Número de Guía</label>
+                    <input type="text" id="numero_guia" name="numero_guia" class="form-control"
+                      value="<?= $ultimoSeg ? htmlspecialchars($ultimoSeg->numero_guia, ENT_QUOTES, 'UTF-8') : ''; ?>"
+                      placeholder="Ej: 9012345678">
+                  </div>
+                  <div class="form-group col-md-4">
+                    <label for="estado_envio">Estado / Novedad <span class="text-danger">*</span></label>
+                    <select id="estado_envio" name="estado_envio" class="form-control" required>
+                      <option value="Preparando pedido">Preparando pedido</option>
+                      <option value="Despachado / En tránsito">Despachado / En tránsito</option>
+                      <option value="En reparto">En reparto</option>
+                      <option value="Retraso en entrega">Retraso en entrega</option>
+                      <option value="Dirección no encontrada">Dirección no encontrada</option>
+                      <option value="Devolución a remitente">Devolución a remitente</option>
+                      <option value="Entregado">Entregado</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="url_rastreo">URL de Rastreo en Transportadora (opcional)</label>
+                    <input type="url" id="url_rastreo" name="url_rastreo" class="form-control"
+                      value="<?= $ultimoSeg ? htmlspecialchars($ultimoSeg->url_rastreo, ENT_QUOTES, 'UTF-8') : ''; ?>"
+                      placeholder="https://www.servientrega.com/...">
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="observacion">Observación / Detalle para el cliente</label>
+                    <input type="text" id="observacion" name="observacion" class="form-control"
+                      placeholder="Ej: La transportadora reportó que no se encontró la dirección, se reprogramó para mañana">
+                  </div>
+                </div>
+                <button type="submit" id="btnGuardarSeg" class="btn btn-primary" style="background:#d9741d;border-color:#d9741d;">
+                  <i class="fa fa-paper-plane"></i> Registrar movimiento y notificar al cliente
+                </button>
+              </form>
+            </div>
+          </div>
+          <script>
+          document.addEventListener('DOMContentLoaded', function() {
+            var frmSeg = document.getElementById('formSeguimientoEnvio');
+            if (!frmSeg) return;
+            frmSeg.addEventListener('submit', function(e) {
+              e.preventDefault();
+              var btn = document.getElementById('btnGuardarSeg');
+              if (btn) btn.disabled = true;
+              fetch('<?= base_url(); ?>Pedidos/registrarSeguimiento', { method: 'POST', body: new FormData(frmSeg) })
+                .then(function(r) { return r.json(); })
+                .then(function(res) {
+                  Swal.fire({ icon: res.status ? 'success' : 'error', title: res.status ? 'Registrado' : 'Error', text: res.msg });
+                  if (res.status) setTimeout(function() { window.location.reload(); }, 1000);
+                })
+                .catch(function() {
+                  Swal.fire({ icon: 'error', title: 'Error', text: 'No se pudo registrar el movimiento.' });
+                })
+                .finally(function() { if (btn) btn.disabled = false; });
+            });
+          });
+          </script>
+          <?php } ?>
+
+          <?php if (empty($listaSeg)) { ?>
+            <div class="alert alert-light border text-muted">
+              <i class="fa fa-info-circle mr-1"></i> Aún no se han registrado movimientos de transportadora para este pedido.
+            </div>
+          <?php } else { ?>
+            <div class="timeline-envio">
+              <?php foreach ($listaSeg as $seg) {
+                $estL = strtolower($seg->estado_envio);
+                $badgeCls = 'badge-warning';
+                if (strpos($estL, 'entregado') !== false) $badgeCls = 'badge-success';
+                elseif (strpos($estL, 'retraso') !== false || strpos($estL, 'devoluci') !== false || strpos($estL, 'no encontrada') !== false) $badgeCls = 'badge-danger';
+              ?>
+              <div class="timeline-envio-item">
+                <span class="timeline-envio-dot"></span>
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-1">
+                  <span class="badge <?= $badgeCls; ?> px-2 py-1" style="font-size:12px;"><?= htmlspecialchars($seg->estado_envio, ENT_QUOTES, 'UTF-8'); ?></span>
+                  <small class="text-muted"><i class="fa fa-clock-o mr-1"></i><?= date('d/m/Y H:i', strtotime($seg->fecha)); ?></small>
+                </div>
+                <div class="small mt-1">
+                  <?php if (!empty($seg->transportadora)) { ?>
+                    <span class="mr-3"><strong>Transportadora:</strong> <?= htmlspecialchars($seg->transportadora, ENT_QUOTES, 'UTF-8'); ?></span>
+                  <?php } ?>
+                  <?php if (!empty($seg->numero_guia)) { ?>
+                    <span class="mr-3"><strong>Guía:</strong> <code><?= htmlspecialchars($seg->numero_guia, ENT_QUOTES, 'UTF-8'); ?></code></span>
+                  <?php } ?>
+                  <?php if (!empty($seg->url_rastreo)) { ?>
+                    <a href="<?= htmlspecialchars($seg->url_rastreo, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-outline-primary py-0 px-2" style="font-size:12px;">
+                      <i class="fa fa-external-link"></i> Rastrear
+                    </a>
+                  <?php } ?>
+                </div>
+                <?php if (!empty($seg->observacion)) { ?>
+                  <p class="mb-0 mt-2 text-dark" style="font-size:13.5px;"><?= nl2br(htmlspecialchars($seg->observacion, ENT_QUOTES, 'UTF-8')); ?></p>
+                <?php } ?>
+              </div>
+              <?php } ?>
+            </div>
+          <?php } ?>
+        </div>
         <?php
               } ?>
       </div>

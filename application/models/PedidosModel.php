@@ -188,6 +188,41 @@
         return $request_insert;
    }
 
+   public function getSeguimientos($pedidoid)
+   {
+      if (!$this->db->table_exists('envio_seguimiento')) {
+         return array();
+      }
+      $this->db->select('*');
+      $this->db->from('envio_seguimiento');
+      $this->db->where('pedidoid', intval($pedidoid));
+      $this->db->order_by('id', 'DESC');
+      return $this->db->get()->result();
+   }
+
+   public function insertSeguimiento($pedidoid, $transportadora, $numero_guia, $url_rastreo, $estado_envio, $observacion)
+   {
+      $ok = $this->db->insert('envio_seguimiento', array(
+         'pedidoid'       => intval($pedidoid),
+         'transportadora' => $transportadora,
+         'numero_guia'    => $numero_guia,
+         'url_rastreo'    => $url_rastreo,
+         'estado_envio'   => $estado_envio,
+         'observacion'    => $observacion,
+      ));
+      if ($ok) {
+         $estLower = strtolower($estado_envio);
+         if (strpos($estLower, 'entregado') !== false) {
+            $this->db->where('idpedido', intval($pedidoid));
+            $this->db->update('pedido', array('status' => 'Completo'));
+         } elseif (strpos($estLower, 'devoluci') !== false) {
+            $this->db->where('idpedido', intval($pedidoid));
+            $this->db->update('pedido', array('status' => 'Devuelto'));
+         }
+      }
+      return $ok;
+   }
+
 }
 
 ?>

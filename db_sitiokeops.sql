@@ -775,3 +775,21 @@ CREATE TABLE IF NOT EXISTS `configuracion_correo` (
   `datecreated` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+--
+-- Estructura de tabla para la tabla `envio_seguimiento`
+--
+
+CREATE TABLE IF NOT EXISTS `envio_seguimiento` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `pedidoid` bigint NOT NULL,
+  `transportadora` varchar(120) DEFAULT NULL,
+  `numero_guia` varchar(120) DEFAULT NULL,
+  `url_rastreo` varchar(255) DEFAULT NULL,
+  `estado_envio` varchar(80) NOT NULL,
+  `observacion` text,
+  `fecha` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_pedidoid` (`pedidoid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

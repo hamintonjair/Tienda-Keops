@@ -610,6 +610,37 @@ class Tienda extends CI_Controller
 		die();
 	}
 
+	public function logoEmpresa()
+	{
+		$empresa = $this->ConfiguracionModel->getEmpresa();
+		$logo = (!empty($empresa) && !empty($empresa[0]->logo)) ? $empresa[0]->logo : '';
+		if (strpos($logo, 'data:image/') === 0 && preg_match('/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/', $logo, $m)) {
+			$mime = $m[1];
+			$bin = base64_decode($m[2]);
+			if ($bin !== false) {
+				while (ob_get_level() > 0) { ob_end_clean(); }
+				header('Content-Type: ' . $mime);
+				header('Cache-Control: public, max-age=3600');
+				echo $bin;
+				die();
+			}
+		}
+		$fallback = FCPATH . 'assets/Template/Admin/images/uploads/' . ($logo ?: 'portada_categoria.png');
+		if (!file_exists($fallback)) {
+			$fallback = FCPATH . 'assets/Template/Admin/images/uploads/portada_categoria.png';
+		}
+		if (file_exists($fallback)) {
+			$ext = strtolower(pathinfo($fallback, PATHINFO_EXTENSION));
+			$mime = ($ext === 'jpg' || $ext === 'jpeg') ? 'image/jpeg' : (($ext === 'webp') ? 'image/webp' : 'image/png');
+			while (ob_get_level() > 0) { ob_end_clean(); }
+			header('Content-Type: ' . $mime);
+			header('Cache-Control: public, max-age=3600');
+			readfile($fallback);
+			die();
+		}
+		show_404();
+	}
+
 	public function setDetalleTemp()
 	{
 		$id = session_id();

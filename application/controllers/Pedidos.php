@@ -65,8 +65,9 @@ class Pedidos extends CI_Controller {
            $logo = $datos[$i]->logo;
 		}
 		$data = array(        
-			'pedidos'=>  $this->PedidosModel->selectPedido($idpedido,$idpersona),
-		    'url_logo' => base_url().'assets/Template/Admin/images/uploads/'.$logo,
+			'pedidos'      => $this->PedidosModel->selectPedido($idpedido, $idpersona),
+			'seguimientos' => $this->PedidosModel->getSeguimientos($idpedido),
+			'url_logo'     => base_url().'Tienda/logoEmpresa',
 		);
 		
 	   
@@ -94,7 +95,7 @@ class Pedidos extends CI_Controller {
 		$requestTransaccion  = array(    
 
 			'pedidos'=> $this->PedidosModel->selectTransPaypal($transaccion,$idpersona),
-			'url_logo' => base_url().'assets/Template/Admin/images/uploads/'.$logo,	
+			'url_logo' => base_url().'Tienda/logoEmpresa',	
 		);
 
 		$this->load->view('layouts/Administrador/header_admin');
@@ -235,5 +236,64 @@ class Pedidos extends CI_Controller {
 		}
 		die();
 		
+	}
+
+	public function registrarSeguimiento()
+	{
+		ob_start();
+		if (empty($_SESSION['userData']) || $_SESSION['userData']->idrol == RCLIENTES) {
+			$arrResponse = array('status' => false, 'msg' => 'No tienes permisos para registrar envíos.');
+		} else {
+			$pedidoid       = intval($this->input->post('pedidoid'));
+			$transportadora = trim((string) $this->input->post('transportadora'));
+			$numero_guia    = trim((string) $this->input->post('numero_guia'));
+			$url_rastreo    = trim((string) $this->input->post('url_rastreo'));
+			$estado_envio   = trim((string) $this->input->post('estado_envio'));
+			$observacion    = trim((string) $this->input->post('observacion'));
+
+			if ($pedidoid <= 0 || $estado_envio === '') {
+				$arrResponse = array('status' => false, 'msg' => 'El estado del envío es obligatorio.');
+			} else {
+				$ok = $this->PedidosModel->insertSeguimiento(
+					$pedidoid,
+					$transportadora,
+					$numero_guia,
+					$url_rastreo,
+					$estado_envio,
+					$observacion
+				);
+				if ($ok) {
+					$notificado = false;
+					$infoPedido = $this->PedidosModel->selectPedido($pedidoid, '');
+					if (!empty($infoPedido['cliente'][0]->email_user)) {
+						$cli = $infoPedido['cliente'][0];
+						$dataEmail = array(
+							'pedidoid'       => $pedidoid,
+							'nombreUsuario'  => trim($cli->nombres . ' ' . $cli->apellidos),
+							'emailC'         => $cli->email_user,
+							'asunto'         => 'Actualización de tu Pedido #' . $pedidoid . ' — ' . $estado_envio,
+							'transportadora' => $transportadora,
+							'numero_guia'    => $numero_guia,
+							'url_rastreo'    => $url_rastreo,
+							'estado_envio'   => $estado_envio,
+							'observacion'    => $observacion,
+						);
+						$notificado = $this->Helpers->sendEmail($dataEmail, 'email_seguimiento_envio');
+					}
+					$arrResponse = array(
+						'status' => true,
+						'msg'    => $notificado
+							? 'Movimiento de envío registrado y notificado al correo del cliente.'
+							: 'Movimiento de envío registrado correctamente.'
+					);
+				} else {
+					$arrResponse = array('status' => false, 'msg' => 'No se pudo guardar el movimiento de envío.');
+				}
+			}
+		}
+		while (ob_get_level() > 0) { ob_end_clean(); }
+		if (!headers_sent()) header('Content-Type: application/json; charset=utf-8');
+		echo json_encode($arrResponse, JSON_UNESCAPED_UNICODE);
+		die();
 	}
 }
