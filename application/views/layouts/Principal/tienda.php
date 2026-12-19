@@ -22,17 +22,20 @@
 				<!-- Filter -->
 				<div class="dis-none panel-filter w-full p-t-10">
 					<div class="wrap-filter flex-w bg6 w-full p-lr-40 p-t-27 p-lr-15-sm">
-						<div class="filter-col4 p-b-27">
+						<div class="p-b-27 w-full">
 							<div class="mtext-102 cl2 p-b-15">
 								Categorías
 							</div>
 
 							<div class="flex-w p-t-4 m-r--5">
+								<a href="<?= base_url() ?>tienda" class="flex-c-m stext-107 size-301 bor7 p-lr-15 hov-tag1 trans-04 m-r-5 m-b-5" style="background:#d9741d;color:#fff !important;border-color:#d9741d;font-weight:600;">
+									✓ Mostrar todos
+								</a>
 								<?php 
 									if(!empty($categoria)){
 										foreach ($categoria as $category) {											
 								 ?>
-								<a href="<?= base_url() ?>tienda/categoria/<?= $category->idcategoria.'/'.$category->ruta ?>" class="flex-c-m stext-107 cl6 size-301 bor7 p-lr-15 hov-tag1 trans-04 m-r-5 m-b-5">
+								<a href="<?= base_url() ?>tienda/categoria/<?= $category->idcategoria.'/'.$category->ruta ?>" class="flex-c-m stext-107 size-301 bor7 p-lr-15 hov-tag1 trans-04 m-r-5 m-b-5" style="color:#555;background:#fff;">
 									<?= $category->nombre ?> <span> &nbsp;(<?= $category->cantidad ?>)</span>
 								</a>
 								<?php 
