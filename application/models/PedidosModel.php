@@ -1,4 +1,3 @@
-
 <?php
 //extends para heredar
    defined('BASEPATH') OR exit('No direct script access allowed');

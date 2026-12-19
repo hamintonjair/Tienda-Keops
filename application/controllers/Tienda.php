@@ -601,7 +601,7 @@ class Tienda extends CI_Controller
 			while (ob_get_level() > 0) {
 				ob_end_clean();
 			}
-			header('Content-Type: application/json; charset=utf-8');
+			if (!headers_sent()) header('Content-Type: application/json; charset=utf-8');
 			echo json_encode($respuesta, JSON_UNESCAPED_UNICODE);
 		} else {
 			redirect('error');
@@ -801,7 +801,7 @@ class Tienda extends CI_Controller
 			while (ob_get_level() > 0) {
 				ob_end_clean();
 			}
-			header('Content-Type: application/json; charset=utf-8');
+			if (!headers_sent()) header('Content-Type: application/json; charset=utf-8');
 			echo json_encode($arrResponse, JSON_UNESCAPED_UNICODE);
 
 			die();

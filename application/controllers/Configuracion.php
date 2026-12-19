@@ -175,7 +175,7 @@ class Configuracion extends CI_Controller {
 			: array('status' => false, 'msg' => 'No se pudo guardar la configuración de correo.');
 
 		while (ob_get_level() > 0) { ob_end_clean(); }
-		header('Content-Type: application/json; charset=utf-8');
+		if (!headers_sent()) header('Content-Type: application/json; charset=utf-8');
 		echo json_encode($resultado, JSON_UNESCAPED_UNICODE);
 		die();
 	}
@@ -197,7 +197,7 @@ class Configuracion extends CI_Controller {
 				: array('status' => false, 'msg' => $res['error']);
 		}
 		while (ob_get_level() > 0) { ob_end_clean(); }
-		header('Content-Type: application/json; charset=utf-8');
+		if (!headers_sent()) header('Content-Type: application/json; charset=utf-8');
 		echo json_encode($resultado, JSON_UNESCAPED_UNICODE);
 		die();
 	}
