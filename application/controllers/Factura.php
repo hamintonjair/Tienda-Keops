@@ -12,10 +12,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
             $this->load->model("FacturaModel");   
             $this->load->model("Helpers");      
           
-			if(empty($_SESSION['login']))
-			{
-				echo '<script>window.location.href="/login"</script>';		
-			}
+			if (empty($_SESSION['login'])) {
+            header('Location: ' . base_url() . 'login');
+            exit;
+        }
             $this->Helpers->getPermisos(MPEDIDOS);
 		}
       //generar factura

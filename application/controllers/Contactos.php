@@ -5,12 +5,14 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 		function __construct()
 		{
-			parent::__construct();            
-			session_start();
-			if(empty($_SESSION['login']))
-			{
-             echo '<script>window.location.href="/login"</script>';			
-			}
+			parent::__construct();
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (empty($_SESSION['login'])) {
+            header('Location: ' . base_url() . 'login');
+            exit;
+        }
             $this->load->model("Helpers"); 
             $this->load->model("ContactosModel"); 
             $this->Helpers->getPermisos(MDCONTACTOS);

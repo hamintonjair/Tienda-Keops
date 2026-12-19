@@ -160,7 +160,7 @@
                     <form  id="formConfiguracion" name="formConfiguracion" class="form-horizontal" method="post" >
                        <input type="hidden" id="idConfiguracion" name="idConfiguracion" value ="<?= $empresa['empresa'][0]->id;?>">                     
                        <input type="hidden" id="foto_actual" name="foto_actual" value="<?= $empresa['empresa'][0]->logo;?>">
-                       <input type="hidden" id="foto_remove" name="foto_remove" value="1">
+                       <input type="hidden" id="foto_remove" name="foto_remove" value="0">
                        <p class="text-primary">Los campos con asterisco (<font color="red">*</font>) son obligatorios."</p>
                           <div class="form-row">
                             <div class="form-group col-md-4">

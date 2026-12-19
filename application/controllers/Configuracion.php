@@ -6,7 +6,13 @@ class Configuracion extends CI_Controller {
    function __construct(){
 
 	  parent::__construct();
-	  session_start();	
+	  if (session_status() === PHP_SESSION_NONE) {
+		  session_start();
+	  }
+	  if (empty($_SESSION['login'])) {
+		  header('Location: ' . base_url() . 'login');
+		  exit;
+	  }
 	  $this->load->model("Helpers");
 	  $this->load->model("ConfiguracionModel");
 	  $this->Helpers->getPermisos(MDCONFIGURACION);
@@ -14,11 +20,13 @@ class Configuracion extends CI_Controller {
 	public function configuracion()
 	{	
 		$datos = $this->ConfiguracionModel->getEmpresa(); 
-
+		$logo = '';
 		for($i=0;$i< count($datos);$i++){
            $logo = $datos[$i]->logo;
 		}
-	    $url['url_logo'] = base_url().'assets/Template/Admin/images/uploads/'.$logo;	
+	    $url['url_logo'] = (!empty($logo) && strpos($logo, 'data:image/') === 0)
+			? $logo
+			: base_url().'assets/Template/Admin/images/uploads/'.$logo;
 		$empresa ['empresa'] = $datos;	
 		$this->load->view('layouts/Administrador/header_admin');
 		$this->load->view('layouts/Administrador/body');		
@@ -65,14 +73,24 @@ class Configuracion extends CI_Controller {
 				$status = intval($this->input->post("listStatus"));					
 		    	$ruta =$this->Helpers->clear_cadena($Logo );
 				$ruta = str_replace(" " , "-",$ruta);	
-				$foto        = $_FILES['foto2'];
-				$nombre_foto = $foto['name'];
-				$type        = $foto['type'];
-				$url_temp    = $foto['tmp_name'];						
-				$imgPortada  = 'portada_categoria.png';
+				$empresaActual = $this->ConfiguracionModel->getEmpresa();
+				$logoActual  = !empty($empresaActual) && !empty($empresaActual[0]->logo) ? $empresaActual[0]->logo : 'portada_categoria.png';
+				$foto        = isset($_FILES['foto2']) ? $_FILES['foto2'] : array('name' => '', 'type' => '', 'tmp_name' => '');
+				$nombre_foto = isset($foto['name']) ? $foto['name'] : '';
+				$type        = isset($foto['type']) ? $foto['type'] : '';
+				$url_temp    = isset($foto['tmp_name']) ? $foto['tmp_name'] : '';
+				$imgPortada  = $logoActual;
 
-				if($nombre_foto != ""){
-			     	$imgPortada = 'img_'.md5(date('d-m-Y H:m:s')).'.jpg';
+				if ($this->input->post("foto_remove") == 1 && $nombre_foto == "") {
+					$imgPortada = 'portada_categoria.png';
+				}
+
+				if ($nombre_foto != "" && !empty($url_temp) && file_exists($url_temp)) {
+					$mime = !empty($type) ? $type : 'image/png';
+					$bin = file_get_contents($url_temp);
+					if ($bin !== false) {
+						$imgPortada = 'data:' . $mime . ';base64,' . base64_encode($bin);
+					}
 				}
 
 			}
@@ -108,15 +126,10 @@ class Configuracion extends CI_Controller {
 				$resultados = $this->Helpers->sessionUser($_SESSION['idUser']);
 				$_SESSION['userData'] = $resultados;
 				
-				 $resultado = (array('status' => true, 'post' => 'Datos Actualizados con exito'));  
+				$resultado = (array('status' => true, 'post' => 'Datos Actualizados con exito'));  
 			
-							if($nombre_foto != "" ){
+							if($nombre_foto != "" && strpos($imgPortada, 'data:image/') !== 0 ){
 								$this->Helpers->uploadImage($foto,$imgPortada);
-							}
-							if(($nombre_foto == "" && $this->input->post("foto_remove") == 1 && $this->input->post("foto_actual") == 'portada_categoria.php')
-							|| ($nombre_foto != "" && $this->input->post("foto_actual") != 'portada_categoria.png')){
-								//eliminamos la foto que esta en la carpeta uploads para reemplazarla
-								$this->Helpers->deleteFile(	$this->input->post("foto_actual"));
 							}
 
 			}else

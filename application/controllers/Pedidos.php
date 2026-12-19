@@ -14,10 +14,10 @@ class Pedidos extends CI_Controller {
 	  $this->load->model("ConfiguracionModel");
 	
 		
-	  if(empty($_SESSION['login']))
-	  {
-		echo '<script>window.location.href="/login"</script>';				
-	  }	  
+	  if (empty($_SESSION['login'])) {
+            header('Location: ' . base_url() . 'login');
+            exit;
+        }	  
 		$this->Helpers->getPermisos(MPEDIDOS);   
 
     }

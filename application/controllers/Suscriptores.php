@@ -6,11 +6,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 		public function __construct()
 		{
 			parent::__construct();
-			session_start();          
-			if(empty($_SESSION['login']))
-			{
-                echo '<script>window.location.href="/login"</script>';						
-			}
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (empty($_SESSION['login'])) {
+            header('Location: ' . base_url() . 'login');
+            exit;
+        }
             $this->load->model("Helpers");
 			$this->load->model("SuscriptoresModel");
             $this->Helpers->getPermisos(MSUSCRIPTORES);

@@ -25,7 +25,7 @@
 	for($i=0;$i< count($empresa);$i++){
            $logo = $empresa[$i]->logo;
 	}
-	$url= base_url().'assets/Template/Admin/images/uploads/'.$logo;	
+	$url = (!empty($logo) && strpos($logo, 'data:image/') === 0) ? $logo : base_url().'assets/Template/Admin/images/uploads/'.$logo;
 
  ?>
 <!DOCTYPE html>
