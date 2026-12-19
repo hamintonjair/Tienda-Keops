@@ -10,11 +10,15 @@
             <div class="cover-image"></div>
           </div>
         </div>
+        <?php $esClientePerfil = isset($_SESSION['userData']) && $_SESSION['userData']->idrol == RCLIENTES; ?>
         <div class="col-md-3">
           <div class="tile p-0">
             <ul class="nav flex-column nav-tabs user-tabs">
-              <li class="nav-item"><a class="nav-link active" href="#user-timeline" data-toggle="tab">Datos personales</a></li>
-              <li class="nav-item"><a class="nav-link" href="#user-settings" data-toggle="tab">Datos fiscales</a></li>
+              <li class="nav-item"><a class="nav-link active" href="#user-timeline" data-toggle="tab"><i class="fa fa-user mr-1"></i> Datos personales</a></li>
+              <li class="nav-item"><a class="nav-link" href="#user-password" data-toggle="tab"><i class="fa fa-lock mr-1"></i> Cambiar contraseña</a></li>
+              <?php if (!$esClientePerfil) { ?>
+              <li class="nav-item"><a class="nav-link" href="#user-settings" data-toggle="tab"><i class="fa fa-file-text-o mr-1"></i> Datos fiscales</a></li>
+              <?php } ?>
             </ul>
           </div>
         </div>
@@ -54,6 +58,46 @@
                 </table>
               </div>
             </div>
+            <div class="tab-pane fade" id="user-password">
+              <div class="tile user-settings">
+                <h4 class="line-head"><i class="fa fa-lock mr-2" style="color:#d9741d;"></i>Cambiar contraseña</h4>
+                <p class="text-muted" style="font-size:13.5px;">Actualiza tu contraseña de acceso. Debe tener mínimo 5 caracteres.</p>
+                <form id="formCambiarPassword" name="formCambiarPassword">
+                  <div class="row mb-3">
+                    <div class="col-md-6">
+                      <label for="txtNuevaPass">Nueva contraseña <span class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <input class="form-control" type="password" id="txtNuevaPass" name="txtNuevaPass" minlength="5" required placeholder="Mínimo 5 caracteres">
+                        <div class="input-group-append">
+                          <button class="btn btn-outline-secondary toggle-pass-btn" type="button" data-target="#txtNuevaPass" title="Mostrar/ocultar">
+                            <i class="fa fa-eye"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="txtConfirmarPass">Confirmar contraseña <span class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <input class="form-control" type="password" id="txtConfirmarPass" name="txtConfirmarPass" minlength="5" required placeholder="Repite la nueva contraseña">
+                        <div class="input-group-append">
+                          <button class="btn btn-outline-secondary toggle-pass-btn" type="button" data-target="#txtConfirmarPass" title="Mostrar/ocultar">
+                            <i class="fa fa-eye"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-12">
+                      <button id="btnGuardarPass" class="btn btn-primary" type="submit" style="background:#d9741d;border-color:#d9741d;">
+                        <i class="fa fa-fw fa-lg fa-check-circle"></i> Actualizar contraseña
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <?php if (!$esClientePerfil) { ?>
             <div class="tab-pane fade" id="user-settings">
               <div class="tile user-settings">
                 <h4 class="line-head">Datos fiscales</h4>
@@ -82,6 +126,7 @@
                 </form>
               </div>
             </div>
+            <?php } ?>
 
           </div>
         </div>

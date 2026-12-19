@@ -355,4 +355,33 @@ class Usuarios extends CI_Controller {
         } 
         die();
     }
+
+    //actualizar contraseña (Admin y Cliente)
+    public function PutPassword(){
+        if ($this->input->is_ajax_request()) {
+            $strPassword = trim((string) $this->input->post("strPassword"));
+            $strPasswordConfirm = trim((string) $this->input->post("strPasswordConfirm"));
+
+            if (empty($strPassword) || empty($strPasswordConfirm)) {
+                $resultado = array('status' => false, 'msg' => 'Debes completar ambos campos de contraseña.');
+            } elseif (strlen($strPassword) < 5) {
+                $resultado = array('status' => false, 'msg' => 'La contraseña debe tener un mínimo de 5 caracteres.');
+            } elseif ($strPassword !== $strPasswordConfirm) {
+                $resultado = array('status' => false, 'msg' => 'Las contraseñas no coinciden.');
+            } else {
+                $idUsuario = intval($_SESSION['idUser']);
+                $hashPass = hash("SHA256", $strPassword);
+                $ok = $this->db->where('idpersona', $idUsuario)->update('persona', array('password' => $hashPass));
+                if ($ok) {
+                    $resultado = array('status' => true, 'post' => 'Contraseña actualizada con éxito.');
+                } else {
+                    $resultado = array('status' => false, 'msg' => 'No se pudo actualizar la contraseña.');
+                }
+            }
+            echo json_encode($resultado, JSON_UNESCAPED_UNICODE);
+        } else {
+            redirect('error');
+        }
+        die();
+    }
 }

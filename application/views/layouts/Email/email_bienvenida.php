@@ -34,7 +34,10 @@ $logoUrl = base_url() . 'Tienda/logoEmpresa';
                   <td style="padding:18px 20px;text-align:left;">
                     <p style="margin:0 0 8px;font-size:13px;color:#9a3412;font-weight:bold;text-transform:uppercase;">Tus credenciales de acceso</p>
                     <p style="margin:0 0 6px;font-size:14px;color:#1f2937;"><strong>Usuario:</strong> <?= htmlspecialchars($emailC, ENT_QUOTES, 'UTF-8'); ?></p>
-                    <p style="margin:0;font-size:14px;color:#1f2937;"><strong>Contraseña:</strong> <span style="background:#ffffff;padding:3px 8px;border-radius:6px;border:1px solid #fdba74;font-family:monospace;font-weight:bold;color:#b85d12;"><?= htmlspecialchars($password, ENT_QUOTES, 'UTF-8'); ?></span></p>
+                    <p style="margin:0 0 12px;font-size:14px;color:#1f2937;"><strong>Contraseña temporal:</strong> <span style="background:#ffffff;padding:3px 8px;border-radius:6px;border:1px solid #fdba74;font-family:monospace;font-weight:bold;color:#b85d12;"><?= htmlspecialchars($password, ENT_QUOTES, 'UTF-8'); ?></span></p>
+                    <p style="margin:0;padding:10px 12px;background:#fef3c7;border-left:4px solid #d9741d;border-radius:4px;font-size:13px;color:#78350f;line-height:1.5;">
+                      <strong>Importante:</strong> Por tu seguridad, te recomendamos <strong>cambiar esta contraseña</strong> al iniciar sesión desde tu panel en <em>Perfil &rarr; Cambiar contraseña</em>.
+                    </p>
                   </td>
                 </tr>
               </table>

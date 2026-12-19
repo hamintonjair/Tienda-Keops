@@ -31,7 +31,7 @@
     <script type="text/javascript" src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_admin.js"></script>
     <script type="text/javascript" src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_roles.js"></script>
     <script type="text/javascript" src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_usuarios.js"></script>
-    <script type="text/javascript" src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_perfil.js"></script>
+    <script type="text/javascript" src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_perfil.js?v=20261219b"></script>
     <script type="text/javascript" src="<?php echo base_url(); ?>assets/libreria/sweetalert2/dist/sweetalert2.min.js"></script>
     <script type="text/javascript" src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_clientes.js"></script>
     <script type="text/javascript" src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_categorias.js"></script>

@@ -59,7 +59,7 @@ function openModalPerfil(){
                             return
                             
                           }else{  
-                              $('#modalFormPerfil').modal('show'); 
+                              $('#modalFormPerfil').modal('hide'); 
                               MostrarAlert("Atención",dato.post, "success");  
                           }                                   
                       },
@@ -107,7 +107,6 @@ function openModalPerfil(){
                         return
                         
                       }else{  
-                          $('#modalFormPerfil').modal('show'); 
                           MostrarAlert("Atención",dato.post, "success");  
                       }                                   
                   },
@@ -119,6 +118,67 @@ function openModalPerfil(){
               });   
           } 
       
+  });
+
+  // Cambiar contraseña desde pestaña del perfil (Admin y Cliente)
+  $(document).on("submit", "#formCambiarPassword", function(e){
+    e.preventDefault();
+    var strPassword = $('#txtNuevaPass').val();
+    var strPasswordConfirm = $('#txtConfirmarPass').val();
+
+    if (strPassword == '' || strPasswordConfirm == '') {
+      alertError("Error", "Todos los campos son obligatorios.", "error");
+      return false;
+    }
+    if (strPassword.length < 5) {
+      alertError("Atención", "La contraseña debe tener un mínimo de 5 caracteres.", "info");
+      return false;
+    }
+    if (strPassword !== strPasswordConfirm) {
+      alertError("Atención", "Las contraseñas no son iguales.", "info");
+      return false;
+    }
+
+    var btn = $('#btnGuardarPass');
+    btn.prop('disabled', true);
+    $.ajax({
+      type: 'POST',
+      url: '/Usuarios/PutPassword',
+      dataType: "json",
+      data: {
+        "strPassword": strPassword,
+        "strPasswordConfirm": strPasswordConfirm
+      },
+      success: function(dato) {
+        if (dato.status == false) {
+          alertError("Atención", dato.msg, "info");
+        } else {
+          $('#formCambiarPassword')[0].reset();
+          Swal.fire("¡Listo!", dato.post, "success");
+        }
+      },
+      error: function() {
+        alertError("Error", "No se pudo actualizar la contraseña.", "error");
+      },
+      complete: function() {
+        btn.prop('disabled', false);
+      }
+    });
+  });
+
+  // Toggle ojito mostrar/ocultar contraseña en perfil
+  $(document).on("click", ".toggle-pass-btn", function(){
+    var target = $(this).data("target");
+    var input = $(target);
+    var icon = $(this).find("i");
+    if (!input.length) return;
+    if (input.attr("type") === "password") {
+      input.attr("type", "text");
+      icon.removeClass("fa-eye").addClass("fa-eye-slash");
+    } else {
+      input.attr("type", "password");
+      icon.removeClass("fa-eye-slash").addClass("fa-eye");
+    }
   });
   
 function alertError(title, text, icon)
