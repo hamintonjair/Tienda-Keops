@@ -52,7 +52,7 @@
 
 				<div class="col-sm-6 col-lg-4 p-b-50">
 					<h4 class="stext-301 cl0 p-b-30">
-						Cotacto
+						Contacto
 					</h4>
 					
 					<p class="stext-107 cl7 size-201">
@@ -112,7 +112,7 @@
 			<div class="p-t-40">
 				<p class="stext-107 cl6 txt-center">
 					<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-					 <small> <?=   $N_empresa ; ?> | Copyright © <?php echo date("Y"); ?> Todos los derechos reservados • <a href="https://dev-jojama.onrender.com/" target="_blank" rel="noopener noreferrer" style="color:#F05A37;font-weight:bold;">Developer Jojama — Visite mi página web</a></small>
+					 <small style="color:#fff;"> <?=   $N_empresa ; ?> | Copyright © <?php echo date("Y"); ?> Todos los derechos reservados • <a href="https://dev-jojama.onrender.com/" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-weight:bold;">Developer Jojama — Visite mi página web</a></small>
 					<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
 				</p>
 			</div>

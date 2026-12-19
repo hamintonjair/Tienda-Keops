@@ -93,7 +93,7 @@
 	<link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Cliente/assets2/css/main2.css">
 	<link rel="stylesheet" href="<?php echo base_url(); ?>assets/libreria/sweetalert2/dist/sweetalert2.min.css">
     <!-- <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/style.css">  -->
-	<link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/stylereal.css?v=20261219"> 
+	<link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/stylereal.css?v=20261219b"> 
 
 
 	<!-- Product Detail -->
@@ -174,15 +174,14 @@
     </div>
 <?php 
 
-$data = current_url();
-$inicio = "http://localhost/Tienda-online/index.php";
-$carrito = "http://localhost/Tienda-online/index.php/carrito";
-$pago =    "http://localhost/Tienda-online/index.php/carrito/procesarpago";
-$servicios = "http://localhost/Tienda-online/index.php/servicios";
-$tienda =    "http://localhost/Tienda-online/index.php/tienda";
-$nosotros = "http://localhost/Tienda-online/index.php/nosotros";
-$sucursales =    "http://localhost/Tienda-online/index.php/sucursales";
-$contacto =    "http://localhost/Tienda-online/index.php/contacto";
+$seg1 = strtolower((string) $this->uri->segment(1));
+$isInicio = ($seg1 === '' || $seg1 === 'principal' || $seg1 === 'home');
+$isTienda = ($seg1 === 'tienda');
+$isServicios = ($seg1 === 'servicios');
+$isCarrito = ($seg1 === 'carrito');
+$isNosotros = ($seg1 === 'nosotros');
+$isSucursales = ($seg1 === 'sucursales');
+$isContacto = ($seg1 === 'contacto');
 
 ?>
 
@@ -236,38 +235,38 @@ $contacto =    "http://localhost/Tienda-online/index.php/contacto";
 					<div class="menu-desktop">
 						<ul class="main-menu">
 						
-							<li class="active-menu">
+							<li class="<?= $isInicio ? 'active-menu' : '' ?>">
 								<a href="<?php echo base_url(); ?>">Inicio</a>								
 							</li>
                     
-							<li >
+							<li class="<?= $isTienda ? 'active-menu' : '' ?>">
 							
 								<a href="<?php echo base_url(); ?>tienda">Tienda</a>
 							
 							</li>	
-							<li >
+							<li class="<?= $isServicios ? 'active-menu' : '' ?>">
 							
 								<a href="<?php echo base_url(); ?>servicios">Servicios & más</a>
 							
 							</li>	
 
-							<li>	
+							<li class="<?= $isCarrito ? 'active-menu' : '' ?>">	
 						
-				 	          <a  href="<?php echo base_url(); ?>carrito">Carrito</a>
+				 	          <a href="<?php echo base_url(); ?>carrito">Carrito</a>
 							 							
 			            	</li>
 							
-							<li>
+							<li class="<?= $isNosotros ? 'active-menu' : '' ?>">
 				            	<a href="<?php echo base_url(); ?>nosotros">Nosotros</a>
 							
 			            	</li>
 
-							<li>
+							<li class="<?= $isSucursales ? 'active-menu' : '' ?>">
 								<a href="<?= base_url(); ?>sucursales">Sucursales</a>
 							
 							</li>
 
-							<li>
+							<li class="<?= $isContacto ? 'active-menu' : '' ?>">
 								<a href="<?php echo base_url(); ?>contacto">Contacto</a>
 							
 							</li>						
@@ -281,7 +280,7 @@ $contacto =    "http://localhost/Tienda-online/index.php/contacto";
 							<i class="zmdi zmdi-search"></i>
 						</div>
 										
-						<?php if($carrito == $pago || $data != $carrito ){ ?>
+						<?php if(!$isCarrito){ ?>
 						<div class="cantCarrito icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 icon-header-noti js-show-cart" data-notify="<?= $cantCarrito; ?> ">
 							<i class="zmdi zmdi-shopping-cart"></i>
 						</div>
@@ -304,7 +303,7 @@ $contacto =    "http://localhost/Tienda-online/index.php/contacto";
 				<div class="icon-header-item cl2 hov-cl1 trans-04 p-r-11 js-show-modal-search">
 					<i class="zmdi zmdi-search"></i>
 				</div>
-				<?php if( $data != $carrito || $data != $carrito ){ ?>
+				<?php if(!$isCarrito){ ?>
 				<div class="cantCarrito icon-header-item cl2 hov-cl1 trans-04 p-r-11 p-l-10 icon-header-noti js-show-cart" data-notify="<?= $cantCarrito; ?>">
 					<i class="zmdi zmdi-shopping-cart"></i>
 				</div>	

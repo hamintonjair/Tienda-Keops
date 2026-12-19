@@ -40,6 +40,61 @@
 	color: #FFF !important;
 	opacity: 1;
 }
+
+/* Storefront brand alignment (#d9741d) */
+.main-menu > li.active-menu > a {
+	color: #d9741d !important;
+	font-weight: 700;
+	border-bottom: 2px solid #d9741d;
+	padding-bottom: 4px;
+}
+.main-menu > li:hover > a,
+.hov-cl1:hover {
+	color: #d9741d !important;
+}
+.bg1,
+.icon-header-noti::after,
+.btn-back-to-top {
+	background-color: #d9741d !important;
+}
+.bg1:hover,
+.btn-back-to-top:hover {
+	background-color: #b85d12 !important;
+	color: #fff !important;
+}
+footer .bg1 {
+	background-color: #1f2937 !important;
+	color: #fff !important;
+}
+footer .bg1:hover {
+	background-color: #111827 !important;
+	color: #fff !important;
+}
+footer .linkFooter,
+footer .cl7,
+footer .cl6,
+footer .cl6 a {
+	color: #fff !important;
+}
+footer .linkFooter:hover {
+	text-decoration: underline;
+}
+footer .input1 {
+	color: #fff !important;
+}
+footer .input1::placeholder {
+	color: rgba(255, 255, 255, 0.8) !important;
+}
+.block2-pic {
+	background: #ffffff;
+	border: 1px solid #f0f0f0;
+	border-radius: 6px;
+}
+.block2-pic img {
+	width: 100%;
+	height: 290px;
+	object-fit: contain;
+}
 .textcenter{
 	text-align: center;
 }
