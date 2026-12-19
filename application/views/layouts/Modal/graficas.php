@@ -1,175 +1,183 @@
-
-
-<?php 
-	if($grafica  == "tipoPagoMes"){      
- ?>
-
-<script>    
-  
-    //    <?php var_dump('entramos'); ?>
-       Highcharts.chart('pagosMesAnio', {
-        chart: {
-            plotBackgroundColor: null,
-            plotBorderWidth: null,
-            plotShadow: false,
-            type: 'pie'
+<?php
+  $esClienteDash = isset($_SESSION['userData']) && $_SESSION['userData']->idrol == RCLIENTES;
+  $tituloMes = $esClienteDash ? 'Compras de ' : 'Ventas de ';
+  $subtituloMes = $esClienteDash ? 'Total Compras ' : 'Total Ventas ';
+  $serieMes = $esClienteDash ? 'Compras' : 'Ventas';
+?>
+<?php if ($grafica == "tipoPagoMes") { ?>
+<script>
+  Highcharts.chart('pagosMesAnio', {
+    chart: { type: 'pie', height: 320, backgroundColor: '#ffffff', plotBackgroundColor: '#ffffff' },
+    title: { text: 'Ventas por tipo de pago — <?= $pagosMes['mes'].' '.$pagosMes['anio'] ?>', style: { color: '#1f2937', fontSize: '16px', fontWeight: '700' } },
+    tooltip: {
+      pointFormat: '<b><?= SMONEY ?> {point.y:,.0f}</b> ({point.percentage:.1f}%)'
+    },
+    accessibility: { point: { valueSuffix: '%' } },
+    plotOptions: {
+      pie: {
+        innerSize: '52%',
+        allowPointSelect: true,
+        cursor: 'pointer',
+        borderWidth: 2,
+        borderColor: '#ffffff',
+        dataLabels: {
+          enabled: true,
+          format: '<b>{point.name}</b>: {point.percentage:.1f}%',
+          style: { color: '#374151', fontSize: '12px', textOutline: 'none' }
         },
-        title: {
-            text: 'Ventas por tipo pago, <?= $pagosMes['mes'].' '.$pagosMes['anio'] ?>',
-         
-
-        },
-        tooltip: {
-            pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
-        },
-        accessibility: {
-            point: {
-                valueSuffix: '%'
+        showInLegend: true
+      }
+    },
+    credits: { enabled: false },
+    series: [{
+      name: 'Tipo de pago',
+      colorByPoint: true,
+      data: [
+        <?php
+          if (!empty($pagosMes['tipospago'])) {
+            foreach ($pagosMes['tipospago'] as $pagos) {
+              echo "{name:'".addslashes($pagos->tipopago)."', y:".floatval($pagos->total)."},";
             }
-        },
-        plotOptions: {
-            pie: {
-                allowPointSelect: true,
-                cursor: 'pointer',
-                dataLabels: {
-                    enabled: true,
-                    format: '<b>{point.name}</b>: {point.percentage:.1f} %'
-                }
-            }
-        },
-        series: [{
-            name: 'Brands',
-            colorByPoint: true,
-            data: [
-                  <?php 
-                        foreach ($pagosMes['tipospago'] as $pagos) {
-                        echo "{name:'".$pagos->tipopago."',y:".$pagos->total."},";
-                  }
-                     ?>          
-               ]
-            }]
-      }); 
-  
+          }
+        ?>
+      ]
+    }]
+  });
 </script>
 <?php } ?>
-<?php 
-	if($grafica  =="ventasMes"){      
- ?>
- <script>
+
+<?php if ($grafica == "ventasMes") { ?>
+<script>
   Highcharts.chart('graficaMes', {
-            chart: {
-                type: 'line'
-            },
-            title: {
-                text: 'Ventas de <?= $ventasMDia['mes']?> de <?= $ventasMDia['anio'] ?>'
-            },
-            subtitle: {
-                text: 'Total Ventas <?= SMONEY.'. '.formatMoney($ventasMDia['total']) ?> '
-            },
-            xAxis: {
-               categories: [
-                           <?php 
-                                 foreach ($ventasMDia['ventas'] as $dia) {
-
-                                    echo $dia['dia'].",";
-                                 }
-                          ?>                          
-                        ]              
-            },
-            yAxis: {
-                title: {
-                    text: ''
-                }
-            },
-            plotOptions: {
-                line: {
-                    dataLabels: {
-                        enabled: true
-                    },
-                    enableMouseTracking: false
-                }
-            },
-            series: [{
-                name: 'Dato',
-                data: [
-                  <?php                  
-                    if($ventasMDia['total'] == 0){
-                         echo  [0].",";
-                     }else{
-                        echo $ventasMDia['total'].",";
-                     }        
-                  ?>
-                ]
-            }]
-      });   
-
- </script>
+    chart: { type: 'areaspline', height: 330, backgroundColor: '#ffffff', plotBackgroundColor: '#ffffff' },
+    title: { text: '<?= $tituloMes.$ventasMDia['mes'].' de '.$ventasMDia['anio'] ?>', style: { color: '#1f2937', fontSize: '16px', fontWeight: '700' } },
+    subtitle: { text: '<?= $subtituloMes.SMONEY.' '.formatMoney($ventasMDia['total']) ?>', style: { color: '#6b7280', fontSize: '13px' } },
+    xAxis: {
+      title: { text: 'Día del mes' },
+      categories: [
+        <?php
+          if (!empty($ventasMDia['ventas'])) {
+            foreach ($ventasMDia['ventas'] as $dia) {
+              echo "'".$dia['dia']."',";
+            }
+          }
+        ?>
+      ]
+    },
+    yAxis: {
+      min: 0,
+      title: { text: 'Monto (<?= SMONEY ?>)' },
+      labels: {
+        formatter: function() {
+          return '<?= SMONEY ?> ' + Highcharts.numberFormat(this.value, 0, ',', '.');
+        }
+      }
+    },
+    tooltip: {
+      shared: true,
+      headerFormat: '<span style="font-size:12px;color:#6b7280;">Día {point.key}</span><br/>',
+      pointFormat: '<span style="color:{series.color}">●</span> {series.name}: <b><?= SMONEY ?> {point.y:,.0f}</b><br/>'
+    },
+    plotOptions: {
+      areaspline: {
+        fillColor: {
+          linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+          stops: [
+            [0, 'rgba(217, 116, 29, 0.28)'],
+            [1, 'rgba(217, 116, 29, 0.02)']
+          ]
+        },
+        lineWidth: 2.5,
+        marker: {
+          enabled: true,
+          radius: 3.5,
+          fillColor: '#ffffff',
+          lineWidth: 2,
+          lineColor: '#d9741d'
+        },
+        dataLabels: {
+          enabled: true,
+          formatter: function() {
+            return this.y > 0 ? '<?= SMONEY ?> ' + Highcharts.numberFormat(this.y, 0, ',', '.') : '';
+          },
+          style: { color: '#374151', fontSize: '11px', fontWeight: '600', textOutline: 'none' }
+        }
+      }
+    },
+    credits: { enabled: false },
+    series: [{
+      name: '<?= $serieMes ?>',
+      color: '#d9741d',
+      data: [
+        <?php
+          if (!empty($ventasMDia['ventas'])) {
+            foreach ($ventasMDia['ventas'] as $dia) {
+              $valDia = isset($dia[0]->total) ? floatval($dia[0]->total) : 0;
+              echo $valDia.",";
+            }
+          }
+        ?>
+      ]
+    }]
+  });
+</script>
 <?php } ?>
-<?php 
-	if($grafica  == "ventasAnio"){      
- ?>
- <script>
-    Highcharts.chart('graficaAnio', {
-         chart: {
-            type: 'column'
-         },
-         title: {
-            text: 'Ventas del año <?= $ventasAnio['anio'] ?>'
-         },
-         subtitle: {
-            text: 'Esdística de ventas por mes'
-         },
-         xAxis: {
-            type: 'category',
-            labels: {
-                  rotation: -45,
-                  style: {
-                     fontSize: '13px',
-                     fontFamily: 'Verdana, sans-serif'
-                  }
+
+<?php if ($grafica == "ventasAnio") { ?>
+<script>
+  Highcharts.chart('graficaAnio', {
+    chart: { type: 'column', height: 340, backgroundColor: '#ffffff', plotBackgroundColor: '#ffffff' },
+    title: { text: 'Ventas del año <?= $ventasAnio['anio'] ?>', style: { color: '#1f2937', fontSize: '16px', fontWeight: '700' } },
+    subtitle: { text: 'Estadística de ventas por mes', style: { color: '#6b7280', fontSize: '13px' } },
+    xAxis: {
+      type: 'category',
+      labels: {
+        rotation: -30,
+        style: { fontSize: '12px', color: '#4b5563' }
+      }
+    },
+    yAxis: {
+      min: 0,
+      title: { text: 'Total ventas (<?= SMONEY ?>)' },
+      labels: {
+        formatter: function() {
+          return '<?= SMONEY ?> ' + Highcharts.numberFormat(this.value, 0, ',', '.');
+        }
+      }
+    },
+    legend: { enabled: false },
+    tooltip: {
+      headerFormat: '<span style="font-size:12px;color:#6b7280;">{point.key}</span><br/>',
+      pointFormat: 'Ventas: <b><?= SMONEY ?> {point.y:,.0f}</b>'
+    },
+    plotOptions: {
+      column: {
+        borderRadius: 6,
+        borderWidth: 0,
+        color: '#d9741d'
+      }
+    },
+    credits: { enabled: false },
+    series: [{
+      name: 'Ventas',
+      data: [
+        <?php
+          if (!empty($ventasAnio['meses'])) {
+            foreach ($ventasAnio['meses'] as $mes) {
+              $valMes = ($mes['venta'] == "" || $mes['venta'] === null) ? 0 : floatval($mes['venta']);
+              echo "['".addslashes($mes['mes'])."', ".$valMes."],";
             }
-         },
-         yAxis: {
-            min: 0,
-            title: {
-                  text: ''
-            }
-         },
-         legend: {
-            enabled: false
-         },
-         tooltip: {
-            pointFormat: 'Population in 2021: <b>{point.y:.1f} millions</b>'
-         },
-         series: [{
-            name: 'Population',
-            data: [
-             
-                  <?php 
-                    foreach ($ventasAnio['meses'] as $mes) {                               
-                     //  echo "['".$mes['mes']."',".$mes['venta']."],";
-                     if($mes['venta'] == ""){
-                        echo  "['".$mes['mes']."', 0],";
-                     }else{
-                       echo  "['".$mes['mes']."',".$mes['venta']."],";
-                     }
-                   
-                    }
-                  ?>  
-            ],
-            dataLabels: {
-                  enabled: true,
-                  rotation: -90,
-                  color: '#FFFFFF',
-                  align: 'right',
-                  format: '{point.y:.1f}', // one decimal
-                  y: 10, // 10 pixels down from the top
-                  style: {
-                     fontSize: '13px',
-                     fontFamily: 'Verdana, sans-serif'
-                  }
-            }
-         }]
-      });
- </script>
+          }
+        ?>
+      ],
+      dataLabels: {
+        enabled: true,
+        formatter: function() {
+          return this.y > 0 ? '<?= SMONEY ?> ' + Highcharts.numberFormat(this.y, 0, ',', '.') : '';
+        },
+        style: { fontSize: '11px', color: '#374151', fontWeight: '600', textOutline: 'none' }
+      }
+    }]
+  });
+</script>
 <?php } ?>

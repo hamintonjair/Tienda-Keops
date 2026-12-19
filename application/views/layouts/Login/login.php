@@ -17,10 +17,11 @@
       <div class="cover"></div>
     </section>
     <section class="login-content">
-      <div class="logo">
-        <h1>Login- Tienda Virtual</h1>
-      </div>
-      <div class="login-box">
+      <div class="login-main">
+        <div class="logo">
+          <h1>Login- Tienda Virtual</h1>
+        </div>
+        <div class="login-box">
       <div id="divLoading" >
           <div>
             <img src="<?php echo base_url(); ?>assets/Template/Admin/images/loading.svg" alt="Loading">
@@ -71,10 +72,11 @@
             
         </form>
       </div>
-      <div class="text-center mt-3" style="font-size:12px;color:#111;">
+      </div>
+      <footer class="login-footer text-center">
         Copyright &copy; <?php echo date("Y"); ?> Todos los derechos reservados •
         <a href="https://dev-jojama.onrender.com/" target="_blank" rel="noopener noreferrer" style="color:#111;text-decoration:underline;font-weight:bold;">Developer Jojama — Visite mi página web</a>
-      </div>
+      </footer>
     </section>
     <!-- Essential javascripts for application to work-->
     <script src="<?php echo base_url(); ?>assets/Template/Admin/js/jquery-3.3.1.min.js"></script>
@@ -112,6 +114,29 @@
   </body>
 
   <style>
+    .login-content {
+      min-height: 100vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      padding: 32px 15px 16px !important;
+    }
+    .login-main {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .login-footer {
+      flex-shrink: 0;
+      width: 100%;
+      padding: 18px 10px 4px;
+      font-size: 12px;
+      color: #111;
+    }
     .login-content .login-box {
       min-height: 455px !important;
     }

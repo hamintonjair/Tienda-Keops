@@ -8,14 +8,13 @@
           <span aria-hidden="true">&times;</span>
         </button>
         <?php 
-
-            $clientes = $pedido['cliente'];           
-            $ordenes = $pedido['orden'];           
-            foreach($ordenes as $orden) { 
-               foreach($clientes as $cliente) {  
-         ; ?>
-      
+            $clientes = !empty($pedido['cliente']) ? $pedido['cliente'] : array();
+            $ordenes  = !empty($pedido['orden'])   ? $pedido['orden']   : array();
+            $orden    = !empty($ordenes)  ? $ordenes[0]  : null;
+            $cliente  = !empty($clientes) ? $clientes[0] : null;
+        ?>
       </div>
+      <?php if (!empty($orden)) { ?>
       <div class="modal-body">
             <form id="formUpdatePedido" name="formUpdatePedido" class="form-horizontal">
               <input type="hidden" id="idpedido" name="idpedido" value="<?= $orden->idpedido ?>" required="">
@@ -27,7 +26,7 @@
                       </tr>
                       <tr>
                           <td>Cliente:</td>
-                          <td><?= $cliente->nombres.' '.$cliente->apellidos ?></td>
+                          <td><?= !empty($cliente) ? $cliente->nombres.' '.$cliente->apellidos : '<span class="text-muted font-italic">Cliente eliminado</span>' ?></td>
                       </tr>
                       <tr>
                           <td>Importe total:</td>
@@ -57,7 +56,7 @@
                                   <?php 
                                     for ($i=0; $i < count($tipospago) ; $i++) {
                                         $selected = "";
-                                        if( $tipospago[$i]->idtipopago == $orde->tipopagoid){
+                                        if( $tipospago[$i]->idtipopago == $orden->tipopagoid){
                                             $selected = " selected ";
                                         }
                                    ?>
@@ -92,10 +91,11 @@
               
             </form>
       </div>
-      
- <?php }
-
-}; ?>   
+      <?php } else { ?>
+      <div class="modal-body">
+        <p class="text-muted mb-0">No se encontró la información del pedido.</p>
+      </div>
+      <?php } ?>
     </div>
   </div>
 </div>

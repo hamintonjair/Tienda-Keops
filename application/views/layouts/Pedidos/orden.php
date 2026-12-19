@@ -45,23 +45,17 @@
     <div class="col-md-12">
       <div class="tile">
         <?php
-        
-          if(empty( $pedidos)){
-          
+          $clientes = (!empty($pedidos) && !empty($pedidos['cliente'])) ? $pedidos['cliente'] : array();
+          $ordenes  = (!empty($pedidos) && !empty($pedidos['orden']))   ? $pedidos['orden']   : array();
+          $detalles = (!empty($pedidos) && !empty($pedidos['detalle'])) ? $pedidos['detalle'] : array();
+          $orden    = !empty($ordenes)  ? $ordenes[0]  : null;
+          $cliente  = !empty($clientes) ? $clientes[0] : null;
+          if(empty($orden)){
         ?>
         <p>Datos no encontrados</p>
         <?php }else{
             $totalF = 0;
-            $clientes = $pedidos['cliente'];           
-            $ordenes = $pedidos['orden'];
-            $detalles = $pedidos['detalle'];
-       foreach($clientes as $cliente) {  
-          foreach($ordenes as $orden) {  
-             foreach($detalles as $detalle) { 
-         
-                        }
-                    }
-                }?>
+        ?>
         <section id="sPedido" class="invoice">
           <div class="row mb-4">
             <div id="header" class="col-6" >            
@@ -96,11 +90,17 @@
               </address>
             </div>
             <div class="col-4">
-              <address><strong><?= $cliente->nombres.' '.$cliente->apellidos?></strong><br>
-                Envío: <?= $orden->direccion_envio; ?><br>
-                Tel: <?= $cliente->telefono ?><br>
-                Email: <?= $cliente->email_user ?>
-               </address>
+              <address>
+                <?php if (!empty($cliente)) { ?>
+                  <strong><?= $cliente->nombres.' '.$cliente->apellidos ?></strong><br>
+                  Envío: <?= $orden->direccion_envio; ?><br>
+                  Tel: <?= $cliente->telefono ?><br>
+                  Email: <?= $cliente->email_user ?>
+                <?php } else { ?>
+                  <strong class="text-muted">Cliente eliminado</strong><br>
+                  Envío: <?= $orden->direccion_envio; ?>
+                <?php } ?>
+              </address>
             </div>
             <div class="col-4"><b>Orden #<?= $orden->idpedido ?></b><br> 
                 <b>Pago: </b><?= $orden->tipopago ?><br>
@@ -141,7 +141,7 @@
                         $precio = 0;
                         $monto = 0;
                         $costo_envio = 0;                  
-                        if(!empty($detalle)){                          
+                        if(!empty($detalles)){                          
                             foreach($detalles as $detall) {  
 
                               if( $orden->tipopagoid == 1){

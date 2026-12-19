@@ -27,7 +27,7 @@
     <!-- Font-icon css-->
     <!-- <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/style.css"> 
     <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/style2.css">  -->
-    <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/stylereal.css?v=20261219"> 
+    <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/stylereal.css?v=20261219b"> 
     <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <!-- <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/toastr.css">  -->
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/libreria/sweetalert2/dist/sweetalert2.min.css">
