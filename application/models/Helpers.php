@@ -25,6 +25,7 @@
 
     public function dispatchRawEmail($emailDestino, $nombreDestino, $asunto, $mensajeHtml, $emailCopia = '')
     {
+        $this->load->model('ConfiguracionModel');
         $empresa = $this->ConfiguracionModel->getEmpresa();
         $row = !empty($empresa) ? $empresa[0] : null;
         $mailAcc = $this->ConfiguracionModel->getDefaultMailAccount();
@@ -152,7 +153,7 @@
     function sendEmail($data,$template)
     {  
         $asunto = isset($data['asunto']) ? $data['asunto'] : '';
-        $emailDestino = isset($data['emailC']) ? $data['emailC'] : '';
+        $emailDestino = !empty($data['emailC']) ? $data['emailC'] : (!empty($data['email']) ? $data['email'] : '');
         $usuario = isset($data['nombreUsuario']) ? $data['nombreUsuario'] : '';
         $mensaje = $this->load->view('layouts/Email/'.$template.'.php', $data, TRUE);
         $res = $this->dispatchRawEmail($emailDestino, $usuario, $asunto, $mensaje);

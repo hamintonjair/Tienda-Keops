@@ -82,6 +82,7 @@ class Login extends CI_Controller {
     //reseteando el password
     public function resetPass()
     {
+      ob_start();
       if($this->input->is_ajax_request()){
 
         if(empty($this->input->post('txtEmailReset'))){
@@ -108,11 +109,12 @@ class Login extends CI_Controller {
             
               $dataUsuario = array(
                 'nombreUsuario' => $nombreUsuario,
-                'email'         =>$strEmail,
-                'asunto'        =>'Recuperar cuenta',
-                'url_recovery'  =>$url_recovery,
-                'empresa'       =>'Tienda Virtual',
-                'web_empresa'   =>'/',
+                'email'         => $strEmail,
+                'emailC'        => $strEmail,
+                'asunto'        => 'Recuperar cuenta',
+                'url_recovery'  => $url_recovery,
+                'empresa'       => 'Tienda Virtual',
+                'web_empresa'   => base_url(),
               );         
 
               if($resultadoUpdate){
@@ -133,11 +135,12 @@ class Login extends CI_Controller {
               }  
             }
         }     
+          while (ob_get_level() > 0) { ob_end_clean(); }
+          if (!headers_sent()) header('Content-Type: application/json; charset=utf-8');
           echo json_encode($resultados,JSON_UNESCAPED_UNICODE);	    
       }else{
         redirect('error');
       }
-       sleep(3); 
        die();
     }
     //confirmacion del token para cambio de contraseña
@@ -145,7 +148,8 @@ class Login extends CI_Controller {
     {    
       if(empty($params) || empty($params1)){
        
-          echo '<script>window.location.href="http://localhost/Tienda-online"</script>';			
+          header('Location: ' . base_url());
+          exit;
       }
       else
       {
@@ -158,7 +162,8 @@ class Login extends CI_Controller {
         $datos =  $this->AuthModel->getUsuario($strEmail,$strToken);       
        
         if(empty($datos)){         
-          echo '<script>window.location.href="http://localhost/Tienda-online"</script>';			
+          header('Location: ' . base_url());
+          exit;
         }
         else
         {           

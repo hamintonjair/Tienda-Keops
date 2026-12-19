@@ -1,117 +1,54 @@
+<?php
+$this->load->model("ConfiguracionModel");
+$empresaRow = $this->ConfiguracionModel->getEmpresa();
+$N_empresa = !empty($empresaRow) ? $empresaRow[0]->empresa : 'Tienda Virtual';
+$web_empresa = !empty($empresaRow) && !empty($empresaRow[0]->web_empresa) ? $empresaRow[0]->web_empresa : base_url();
+$logoUrl = base_url() . 'Tienda/logoEmpresa';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-	<title>Recuperar cuenta</title>
-	<style type="text/css">
-		p{
-			font-family: arial;
-			letter-spacing: 1px;
-			color: #7f7f7f;
-			font-size: 15px;
-		}
-		a{
-			color: #3b74d7;
-			font-family: arial;
-			text-decoration: none;
-			text-align: center;
-			display: block;
-			font-size: 18px;
-		}
-		.x_sgwrap p{
-			font-size: 20px;
-		    line-height: 32px;
-		    color: #244180;
-		    font-family: arial;
-		    text-align: center;
-		}
-		.x_title_gray {
-		    color: #0a4661;
-		    padding: 5px 0;
-		    font-size: 15px;
-			border-top: 1px solid #CCC;
-		}
-		.x_title_blue {
-		    padding: 08px 0;
-		    line-height: 25px;
-		    text-transform: uppercase;
-			border-bottom: 1px solid #CCC;
-		}
-		.x_title_blue h1{
-			color: #0a4661;
-			font-size: 25px;
-			font-family: 'arial';
-		}
-		.x_bluetext {
-		    color: #244180 !important;
-		}
-		.x_title_gray a{
-			text-align: center;
-			padding: 10px;
-			margin: auto;
-			color: #0a4661;
-		}
-		.x_text_white a{
-			color: #FFF;
-		}
-		.x_button_link {
-		    width: 100%;
-			max-width: 470px;
-		    height: 40px;
-		    display: block;
-		    color: #FFF;
-		    margin: 20px auto;
-		    line-height: 40px;
-		    text-transform: uppercase;
-		    font-family: Arial Black,Arial Bold,Gadget,sans-serif;
-		}
-		.x_link_blue {
-		    background-color: #307cf4;
-		}
-		.x_textwhite {
-		    background-color: rgb(50, 67, 128);
-		    color: #ffffff;
-		    padding: 10px;
-		    font-size: 15px;
-		    line-height: 20px;
-		}
-	</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar cuenta - <?= htmlspecialchars($N_empresa, ENT_QUOTES, 'UTF-8'); ?></title>
 </head>
-<body>
-	<table align="center" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="text-align:center;">
-	<?php  
-	  $this->load->model("ConfiguracionModel");
-	  $empresa = $this->ConfiguracionModel->getEmpresa();
-	  $web_empresa =  $empresa[0]->web_empresa;
-	  $N_empresa =  $empresa[0]->empresa; 
-	
-	?>
-		<tbody>
-			<tr>
-				<td>
-					<div class="x_sgwrap x_title_blue">
-						<h1><?= $N_empresa ?></h1>
-					</div>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<div class="x_sgwrap">
-						<p>Hola <?= $nombreUsuario; ?></p>
-					</div>
-					<p>Solicitud de acceso para el usuario: <strong><?= $email; ?></strong></p>
-				   <p>Has solicitado los datos de tu usuario, accede al enlace de abajo para confirmar tu contraseña.</p>				
-					<p class="x_text_white">
-					<a href="<?= $url_recovery; ?>" target="_blank" class="x_button_link x_link_blue">Confirmar datos</a>
-					</p>
-					<br>
-					<p>Si no te funciona el botón puedes copiar y pegar la siguiente dirección en tu navegador.</p>
-					<span><?= $url_recovery; ?></span>
-					<p class="x_title_gray"><a href="<?= WEB_EMPRESA ; ?>" target="_blanck"><?=  WEB_EMPRESA ; ?></a></p>
-				</td>
-			</tr>
-		</tbody>
-	</table>
+<body style="margin:0;padding:0;background-color:#f4f5f7;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f5f7;padding:28px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;">
+          <tr>
+            <td style="background:#d9741d;padding:24px 28px;text-align:center;">
+              <img src="<?= $logoUrl; ?>" alt="<?= htmlspecialchars($N_empresa, ENT_QUOTES, 'UTF-8'); ?>" style="max-height:52px;max-width:170px;background:#ffffff;padding:6px 10px;border-radius:8px;margin-bottom:10px;">
+              <h1 style="margin:0;color:#ffffff;font-size:21px;text-transform:uppercase;"><?= htmlspecialchars($N_empresa, ENT_QUOTES, 'UTF-8'); ?></h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px 28px;text-align:center;">
+              <h2 style="margin:0 0 12px;color:#4a2508;font-size:20px;">Hola, <?= htmlspecialchars($nombreUsuario, ENT_QUOTES, 'UTF-8'); ?></h2>
+              <p style="margin:0 0 14px;color:#4b5563;font-size:15px;line-height:1.6;">
+                Recibimos una solicitud para restablecer la contraseña de tu cuenta <strong><?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?></strong>.
+              </p>
+              <p style="margin:0 0 22px;color:#4b5563;font-size:14px;line-height:1.6;">
+                Haz clic en el siguiente botón para crear una nueva contraseña:
+              </p>
+              <a href="<?= htmlspecialchars($url_recovery, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" style="display:inline-block;background:#d9741d;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 30px;border-radius:8px;">
+                RESTABLECER CONTRASEÑA
+              </a>
+              <p style="margin:22px 0 0;color:#6b7280;font-size:12px;line-height:1.5;">
+                Si el botón no funciona, copia y pega este enlace en tu navegador:<br>
+                <a href="<?= htmlspecialchars($url_recovery, ENT_QUOTES, 'UTF-8'); ?>" style="color:#d9741d;word-break:break-all;"><?= htmlspecialchars($url_recovery, ENT_QUOTES, 'UTF-8'); ?></a>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background:#4a2508;padding:15px 24px;text-align:center;color:#fde68a;font-size:12px;">
+              <?= htmlspecialchars($N_empresa, ENT_QUOTES, 'UTF-8'); ?> &middot; <a href="<?= base_url(); ?>" style="color:#ffffff;text-decoration:underline;"><?= htmlspecialchars($web_empresa, ENT_QUOTES, 'UTF-8'); ?></a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
 </html>
