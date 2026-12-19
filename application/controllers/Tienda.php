@@ -280,6 +280,7 @@ class Tienda extends CI_Controller
 						}
 					}
 					if (!empty($arrInfoProducto)) {
+						unset($_SESSION['dataorden']);
 						$tallaSel = trim((string) $this->input->post('talla'));
 						$colorSel = trim((string) $this->input->post('color'));
 						$etiquetaVariante = '';
@@ -811,25 +812,24 @@ class Tienda extends CI_Controller
 	public function confirmarpedido()
 	{
 
-		if (empty(($_SESSION['dataorden']))) {
-			echo '<script>window.location.href="/"</script>';
+		if (empty($_SESSION['dataorden'])) {
+			if (!empty($_SESSION['arrCarrito'])) {
+				header('Location: ' . base_url() . 'carrito');
+			} else {
+				header('Location: ' . base_url());
+			}
+			exit;
 		} else {
 			$dataorden = $_SESSION['dataorden'];
-			$idpedido = openssl_decrypt($dataorden['orden'], METHODENCRIPT, KEY);
-			$transaccion = openssl_decrypt($dataorden['transaccion'], METHODENCRIPT, KEY);
-
 			$data = array(
 				'idpedido'    => openssl_decrypt($dataorden['orden'], METHODENCRIPT, KEY),
 				'transaccion' => openssl_decrypt($dataorden['transaccion'], METHODENCRIPT, KEY),
-
 			);
 			$this->load->view('layouts/Principal/header');
 			$this->load->view('layouts/Principal/Carrito/modalCarrito');
 			$this->load->view('layouts/Principal/ConfirmarPedidos/confirmarPedido', $data);
 			$this->load->view('layouts/Principal/footer');
 		}
-		//se destruye la variable de sesion
-		unset($_SESSION['dataorden']);
 	}
 	//paginacion rpoductos
 	public function page($pagina = null)

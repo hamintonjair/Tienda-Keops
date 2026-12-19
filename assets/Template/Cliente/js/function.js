@@ -399,12 +399,13 @@ if (document.querySelector("#btnComprar")) {
                 let data = await response.json();
 
                 if (data.status) {                        
-                    window.location = base_url + "Tienda/confirmarpedido/";
+                    window.location = base_url + "Tienda/confirmarpedido";
                 } else {
                     MostrarAlertaAlert("", data.msg, "error");
                 }
             } catch (error) {
                 console.error("Error en la solicitud:", error);
+                MostrarAlertaAlert("Conexión interrumpida", "No se pudo completar el pedido. Tus productos siguen guardados en el carrito.", "warning");
             } finally {
                 divLoading.style.display = "none";
             }
