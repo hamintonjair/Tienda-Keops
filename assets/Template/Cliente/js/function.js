@@ -192,17 +192,19 @@ if(document.querySelector("#formRegister")){
 			data: formData,
 			contentType: false,
 			processData: false,
-			async: false,
 			success: function(data) {
-
 				if(data.status)
                 {
                     window.location.reload(false);
                 }else{
                     MostrarAlertaAlert("Error", data.msg , "error");
                 }
+			},
+			error: function() {
+				MostrarAlertaAlert("Error", "No se pudo completar el registro. Intente nuevamente.", "error");
+			},
+			complete: function() {
 				divLoading.style.display = "none";
-				return false;
 			}
 		})
     }

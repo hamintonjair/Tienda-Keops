@@ -528,6 +528,7 @@ class Tienda extends CI_Controller
 	//insert cliente
 	public function registro()
 	{
+		ob_start();
 		if ($this->input->is_ajax_request()) {
 
 			if (empty($nombre = $this->input->post("txtNombre")) || empty($apellido = $this->input->post("txtApellido")) || empty($telefono = $this->input->post("txtTelefono")) || empty($email = $this->input->post("txtEmailCliente"))) {
@@ -584,6 +585,10 @@ class Tienda extends CI_Controller
 					}
 				}
 			}
+			while (ob_get_level() > 0) {
+				ob_end_clean();
+			}
+			header('Content-Type: application/json; charset=utf-8');
 			echo json_encode($respuesta, JSON_UNESCAPED_UNICODE);
 		} else {
 			redirect('error');

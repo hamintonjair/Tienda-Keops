@@ -25,92 +25,97 @@
 
     function sendEmail($data,$template)
     {  
-          $empresa = $this->ConfiguracionModel->getEmpresa();
-          $email_remitente =  $empresa[0]->email_remitente;
-          $N_empresa=  $empresa[0]->empresa;    
-        
-                $asunto = $data['asunto'];
-                $emailDestino = $data['emailC'];
-                $usuario = $data['nombreUsuario'];      
-          
-               try {    
-                    $config = array(
-                        'protocol' => 'smtp',
-                        'smtp_host' => 'smtp.gmail.com',
-                        'smtp_user' => 'hamintonjair@gmail.com', //Su Correo de Gmail Aqui
-                        'smtp_pass' => 'eorjdlcmzvzufiuw', // Su Password de Gmail aqui
-                        'smtp_port' => '465',
-                        'smtp_crypto' =>'ssl',
-                        'mailtype' => 'html',
-                        'wordwrap' => TRUE,
-                        'charset' => 'utf-8'
-                        );
-                        $this->load->library('email', $config);
-                        $this->email->set_newline("\r\n");
-        
-                        ob_start();
-                        $this->load->view('layouts/Email/'.$template.'.php', $data);
-                        $mensaje = ob_get_clean();
-                        $this->email->from($email_remitente, $N_empresa);
-                        $this->email->subject( $asunto);
-                        $this->email->message($mensaje);
-                        $this->email->to($emailDestino,$usuario);                                     
-                        if($respuesta = $this->email->send()){
-                            return $respuesta;
-                        }else {
-                         return false;
-                        }   
-                        
-                    } catch (Exception $e) {
-                            return false;
-                    }
-              
-        
+        $smtpUser = getenv('SMTP_USER');
+        $smtpPass = getenv('SMTP_PASS');
+        if (empty($smtpUser) || empty($smtpPass)) {
+            return true;
+        }
+        $empresa = $this->ConfiguracionModel->getEmpresa();
+        $email_remitente = !empty($empresa) ? $empresa[0]->email_remitente : $smtpUser;
+        $N_empresa = !empty($empresa) ? $empresa[0]->empresa : 'Tienda Virtual';
+
+        $asunto = isset($data['asunto']) ? $data['asunto'] : '';
+        $emailDestino = isset($data['emailC']) ? $data['emailC'] : '';
+        $usuario = isset($data['nombreUsuario']) ? $data['nombreUsuario'] : '';
+
+        ob_start();
+        try {
+            $config = array(
+                'protocol' => 'smtp',
+                'smtp_host' => getenv('SMTP_HOST') ?: 'smtp.gmail.com',
+                'smtp_user' => $smtpUser,
+                'smtp_pass' => $smtpPass,
+                'smtp_port' => getenv('SMTP_PORT') ?: '465',
+                'smtp_crypto' => getenv('SMTP_CRYPTO') ?: 'ssl',
+                'smtp_timeout' => 5,
+                'mailtype' => 'html',
+                'wordwrap' => TRUE,
+                'charset' => 'utf-8'
+            );
+            $this->load->library('email', $config);
+            $this->email->set_newline("\r\n");
+
+            $mensaje = $this->load->view('layouts/Email/'.$template.'.php', $data, TRUE);
+            $this->email->from($email_remitente, $N_empresa);
+            $this->email->subject($asunto);
+            $this->email->message($mensaje);
+            $this->email->to($emailDestino, $usuario);
+            $respuesta = @$this->email->send();
+            ob_end_clean();
+            return (bool) $respuesta;
+        } catch (\Throwable $e) {
+            if (ob_get_level() > 0) ob_end_clean();
+            return false;
+        }
     }  
     //envio email pedidos
     public function sendEmailPedido($data, $pedido, $template)
     {    
+        $smtpUser = getenv('SMTP_USER');
+        $smtpPass = getenv('SMTP_PASS');
+        if (empty($smtpUser) || empty($smtpPass)) {
+            return true;
+        }
         $empresa = $this->ConfiguracionModel->getEmpresa();
-        $email_remitente =  $empresa[0]->email_remitente;
-        $N_empresa =  $empresa[0]->empresa; 
+        $email_remitente = !empty($empresa) ? $empresa[0]->email_remitente : $smtpUser;
+        $N_empresa = !empty($empresa) ? $empresa[0]->empresa : 'Tienda Virtual';
 
-        $asunto = $data['asunto'];
-        $emailDestino = $data['email'];        
+        $asunto = isset($data['asunto']) ? $data['asunto'] : '';
+        $emailDestino = isset($data['email']) ? $data['email'] : '';
         $emailCopia = !empty($data['emailCopia']) ? $data['emailCopia'] : "";
-    
-       try {    
+
+        ob_start();
+        try {
             $config = array(
                 'protocol' => 'smtp',
-                'smtp_host' => 'smtp.gmail.com',
-                'smtp_user' => 'hamintonjair@gmail.com', //Su Correo de Gmail Aqui
-                'smtp_pass' => 'eorjdlcmzvzufiuw', // Su Password de Gmail aqui
-                'smtp_port' => '465',
-                'smtp_crypto' =>'ssl',
+                'smtp_host' => getenv('SMTP_HOST') ?: 'smtp.gmail.com',
+                'smtp_user' => $smtpUser,
+                'smtp_pass' => $smtpPass,
+                'smtp_port' => getenv('SMTP_PORT') ?: '465',
+                'smtp_crypto' => getenv('SMTP_CRYPTO') ?: 'ssl',
+                'smtp_timeout' => 5,
                 'mailtype' => 'html',
                 'wordwrap' => TRUE,
                 'charset' => 'utf-8'
-                );
-                $this->load->library('email', $config);
-                $this->email->set_newline("\r\n");
+            );
+            $this->load->library('email', $config);
+            $this->email->set_newline("\r\n");
 
-                ob_start();
-                $this->load->view('layouts/Email/'.$template.'.php', $pedido);
-                $mensaje = ob_get_clean();
-                $this->email->from(  $email_remitente,   $N_empresa);
-                $this->email->subject( $asunto);
-                $this->email->message($mensaje);
-                $this->email->to($emailDestino);
+            $mensaje = $this->load->view('layouts/Email/'.$template.'.php', $pedido, TRUE);
+            $this->email->from($email_remitente, $N_empresa);
+            $this->email->subject($asunto);
+            $this->email->message($mensaje);
+            $this->email->to($emailDestino);
+            if (!empty($emailCopia)) {
                 $this->email->cc($emailCopia);
-                if($respuesta = $this->email->send()){
-                    return $respuesta;
-                }else {
-                 return false;
-                }   
-                
-            } catch (Exception $e) {
-                    return false;
-            }        
-         
+            }
+            $respuesta = @$this->email->send();
+            ob_end_clean();
+            return (bool) $respuesta;
+        } catch (\Throwable $e) {
+            if (ob_get_level() > 0) ob_end_clean();
+            return false;
+        }
     } 
    
     //control de modulos de inicio de sesion ´para los roles
