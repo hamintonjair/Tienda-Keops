@@ -27,11 +27,12 @@ class Configuracion extends CI_Controller {
 	    $url['url_logo'] = (!empty($logo) && strpos($logo, 'data:image/') === 0)
 			? $logo
 			: base_url().'assets/Template/Admin/images/uploads/'.$logo;
-		$empresa ['empresa'] = $datos;	
+		$empresa ['empresa'] = $datos;
+		$mailAccounts = $this->ConfiguracionModel->getMailAccounts();
 		$this->load->view('layouts/Administrador/header_admin');
 		$this->load->view('layouts/Administrador/body');		
 		$this->load->view('layouts/Administrador/nav_admin');
-		$this->load->view('layouts/Configuracion/configuracion',compact('url','empresa')  );
+		$this->load->view('layouts/Configuracion/configuracion',compact('url','empresa','mailAccounts')  );
 		$this->load->view('layouts/Administrador/footer_admin');
 		
 	}	
@@ -149,31 +150,67 @@ class Configuracion extends CI_Controller {
 	public function putMailConfig()
 	{
 		ob_start();
-		$idConfiguracion = intval($this->input->post("idConfiguracion"));
+		$nombre      = trim((string) $this->input->post("nombre_cuenta"));
 		$mail_driver = strtolower(trim((string) $this->input->post("mail_driver")));
 		if (!in_array($mail_driver, array('smtp', 'brevo', 'resend'))) {
 			$mail_driver = 'smtp';
 		}
-		$smtp_host   = trim((string) $this->input->post("smtp_host"));
-		$smtp_port   = trim((string) $this->input->post("smtp_port"));
-		$smtp_crypto = strtolower(trim((string) $this->input->post("smtp_crypto")));
-		$smtp_user   = trim((string) $this->input->post("smtp_user"));
-		$smtp_pass   = trim((string) $this->input->post("smtp_pass"));
+		$smtp_host      = trim((string) $this->input->post("smtp_host"));
+		$smtp_port      = trim((string) $this->input->post("smtp_port"));
+		$smtp_crypto    = strtolower(trim((string) $this->input->post("smtp_crypto")));
+		$smtp_user      = trim((string) $this->input->post("smtp_user"));
+		$smtp_pass      = trim((string) $this->input->post("smtp_pass"));
+		$predeterminado = $this->input->post("predeterminado") ? 1 : 0;
 
-		$ok = $this->ConfiguracionModel->updateMailConfig(
-			$idConfiguracion,
-			$mail_driver,
-			$smtp_host,
-			$smtp_port,
-			$smtp_crypto,
-			$smtp_user,
-			$smtp_pass
-		);
+		if (empty($nombre)) {
+			$nombre = 'Cuenta ' . strtoupper($mail_driver);
+		}
+		if (empty($smtp_user) || empty($smtp_pass)) {
+			$resultado = array('status' => false, 'msg' => 'El correo remitente/usuario y la contraseña o API Key son obligatorios.');
+		} else {
+			$ok = $this->ConfiguracionModel->insertMailAccount(
+				$nombre,
+				$mail_driver,
+				$smtp_host,
+				$smtp_port,
+				$smtp_crypto,
+				$smtp_user,
+				$smtp_pass,
+				$predeterminado
+			);
+			$resultado = $ok
+				? array('status' => true, 'msg' => 'Cuenta de correo guardada correctamente.')
+				: array('status' => false, 'msg' => 'No se pudo guardar la cuenta de correo.');
+		}
 
+		while (ob_get_level() > 0) { ob_end_clean(); }
+		if (!headers_sent()) header('Content-Type: application/json; charset=utf-8');
+		echo json_encode($resultado, JSON_UNESCAPED_UNICODE);
+		die();
+	}
+
+	public function setDefaultMail()
+	{
+		ob_start();
+		$id = intval($this->input->post("id"));
+		$ok = ($id > 0) ? $this->ConfiguracionModel->setDefaultMailAccount($id) : false;
 		$resultado = $ok
-			? array('status' => true, 'msg' => 'Configuración de correo guardada correctamente en la base de datos.')
-			: array('status' => false, 'msg' => 'No se pudo guardar la configuración de correo.');
+			? array('status' => true, 'msg' => 'Cuenta establecida como predeterminada.')
+			: array('status' => false, 'msg' => 'No se pudo actualizar la cuenta predeterminada.');
+		while (ob_get_level() > 0) { ob_end_clean(); }
+		if (!headers_sent()) header('Content-Type: application/json; charset=utf-8');
+		echo json_encode($resultado, JSON_UNESCAPED_UNICODE);
+		die();
+	}
 
+	public function deleteMailAccount()
+	{
+		ob_start();
+		$id = intval($this->input->post("id"));
+		$ok = ($id > 0) ? $this->ConfiguracionModel->deleteMailAccount($id) : false;
+		$resultado = $ok
+			? array('status' => true, 'msg' => 'Cuenta de correo eliminada.')
+			: array('status' => false, 'msg' => 'No se pudo eliminar la cuenta de correo.');
 		while (ob_get_level() > 0) { ob_end_clean(); }
 		if (!headers_sent()) header('Content-Type: application/json; charset=utf-8');
 		echo json_encode($resultado, JSON_UNESCAPED_UNICODE);

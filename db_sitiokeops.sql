@@ -756,3 +756,22 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+
+--
+-- Estructura de tabla para la tabla `configuracion_correo`
+--
+
+CREATE TABLE IF NOT EXISTS `configuracion_correo` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(100) NOT NULL,
+  `mail_driver` varchar(20) NOT NULL DEFAULT 'smtp',
+  `smtp_host` varchar(150) DEFAULT 'smtp.gmail.com',
+  `smtp_port` varchar(10) DEFAULT '465',
+  `smtp_crypto` varchar(10) DEFAULT 'ssl',
+  `smtp_user` varchar(150) NOT NULL,
+  `smtp_pass` varchar(255) NOT NULL,
+  `predeterminado` tinyint(1) NOT NULL DEFAULT 0,
+  `datecreated` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -146,70 +146,120 @@
 
             <?php
               $empRow = $empresa['empresa'][0];
-              $curDriver = isset($empRow->mail_driver) && $empRow->mail_driver ? $empRow->mail_driver : 'smtp';
-              $curHost = isset($empRow->smtp_host) && $empRow->smtp_host ? $empRow->smtp_host : 'smtp.gmail.com';
-              $curPort = isset($empRow->smtp_port) && $empRow->smtp_port ? $empRow->smtp_port : '465';
-              $curCrypto = isset($empRow->smtp_crypto) && $empRow->smtp_crypto ? $empRow->smtp_crypto : 'ssl';
-              $curUser = isset($empRow->smtp_user) ? $empRow->smtp_user : '';
-              $hasPass = !empty($empRow->smtp_pass);
+              $listaCorreos = isset($mailAccounts) ? $mailAccounts : array();
             ?>
             <div class="tab-pane fade" id="mail-settings">
               <div class="timeline-post">
                 <div class="post-media">
                   <div class="content">
-                    <h5>CONFIGURACIÓN DE SERVIDOR DE CORREO</h5>
-                    <p class="text-muted small mb-0">Se guarda en la base de datos (tabla <code>empresa</code>). En servidores cloud como Render Free usa <strong>Brevo</strong> o <strong>Resend (API HTTPS)</strong>; en hosting cPanel/VPS puedes usar <strong>SMTP</strong>.</p>
+                    <h5>CUENTAS DE CORREO CONFIGURADAS</h5>
+                    <p class="text-muted small mb-0">Puedes guardar varias cuentas (Brevo, Resend o SMTP), elegir cuál es la <strong>predeterminada</strong> o eliminar las que no uses.</p>
                   </div>
                 </div>
-                <form id="formMailConfig" class="mt-3">
-                  <input type="hidden" name="idConfiguracion" value="<?= $empRow->id; ?>">
+
+                <div class="table-responsive mt-3">
+                  <table class="table table-bordered table-hover table-sm">
+                    <thead class="thead-light">
+                      <tr>
+                        <th>Nombre</th>
+                        <th>Método</th>
+                        <th>Remitente / Usuario</th>
+                        <th>Estado</th>
+                        <th style="width:210px;">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <?php if (empty($listaCorreos)) { ?>
+                        <tr>
+                          <td colspan="5" class="text-center text-muted py-3">Aún no hay cuentas de correo configuradas. Agrega una abajo.</td>
+                        </tr>
+                      <?php } else { foreach ($listaCorreos as $mc) { ?>
+                        <tr>
+                          <td><strong><?= htmlspecialchars($mc->nombre, ENT_QUOTES, 'UTF-8'); ?></strong></td>
+                          <td><span class="badge badge-info text-uppercase"><?= htmlspecialchars($mc->mail_driver, ENT_QUOTES, 'UTF-8'); ?></span></td>
+                          <td><?= htmlspecialchars($mc->smtp_user, ENT_QUOTES, 'UTF-8'); ?></td>
+                          <td>
+                            <?php if (!empty($mc->predeterminado)) { ?>
+                              <span class="badge badge-success"><i class="fa fa-check"></i> Predeterminado</span>
+                            <?php } else { ?>
+                              <span class="badge badge-secondary">Secundario</span>
+                            <?php } ?>
+                          </td>
+                          <td>
+                            <?php if (empty($mc->predeterminado)) { ?>
+                              <button type="button" class="btn btn-sm btn-outline-success btn-set-default-mail" data-id="<?= $mc->id; ?>">
+                                <i class="fa fa-star"></i> Predeterminar
+                              </button>
+                            <?php } ?>
+                            <button type="button" class="btn btn-sm btn-outline-danger btn-delete-mail" data-id="<?= $mc->id; ?>">
+                              <i class="fa fa-trash"></i> Eliminar
+                            </button>
+                          </td>
+                        </tr>
+                      <?php } } ?>
+                    </tbody>
+                  </table>
+                </div>
+
+                <hr>
+                <h6 class="font-weight-bold mb-2"><i class="fa fa-plus-circle" style="color:#d9741d;"></i> Agregar nueva cuenta de correo</h6>
+                <form id="formMailConfig" class="mt-2">
                   <div class="form-row">
+                    <div class="form-group col-md-4">
+                      <label for="nombre_cuenta">Nombre identificador</label>
+                      <input type="text" id="nombre_cuenta" name="nombre_cuenta" class="form-control" placeholder="Ej: Brevo Producción, Resend, Gmail">
+                    </div>
                     <div class="form-group col-md-4">
                       <label for="mail_driver">Método de envío</label>
                       <select id="mail_driver" name="mail_driver" class="form-control">
-                        <option value="smtp" <?= $curDriver === 'smtp' ? 'selected' : '' ?>>SMTP (Gmail / cPanel / VPS)</option>
-                        <option value="brevo" <?= $curDriver === 'brevo' ? 'selected' : '' ?>>Brevo API (HTTPS - Gratis 300/día)</option>
-                        <option value="resend" <?= $curDriver === 'resend' ? 'selected' : '' ?>>Resend API (HTTPS - Gratis 3.000/mes)</option>
+                        <option value="brevo">Brevo API (HTTPS - Gratis 300/día)</option>
+                        <option value="resend">Resend API (HTTPS - Gratis 3.000/mes)</option>
+                        <option value="smtp">SMTP (Gmail / cPanel / VPS)</option>
                       </select>
                     </div>
                     <div class="form-group col-md-4 smtp-only-field">
                       <label for="smtp_host">Host SMTP</label>
-                      <input type="text" id="smtp_host" name="smtp_host" class="form-control" value="<?= htmlspecialchars($curHost, ENT_QUOTES, 'UTF-8'); ?>" placeholder="smtp.gmail.com">
+                      <input type="text" id="smtp_host" name="smtp_host" class="form-control" value="smtp.gmail.com" placeholder="smtp.gmail.com">
                     </div>
-                    <div class="form-group col-md-2 smtp-only-field">
+                  </div>
+                  <div class="form-row smtp-only-field">
+                    <div class="form-group col-md-3">
                       <label for="smtp_port">Puerto</label>
-                      <input type="text" id="smtp_port" name="smtp_port" class="form-control" value="<?= htmlspecialchars($curPort, ENT_QUOTES, 'UTF-8'); ?>" placeholder="465">
+                      <input type="text" id="smtp_port" name="smtp_port" class="form-control" value="465" placeholder="465">
                     </div>
-                    <div class="form-group col-md-2 smtp-only-field">
+                    <div class="form-group col-md-3">
                       <label for="smtp_crypto">Seguridad</label>
                       <select id="smtp_crypto" name="smtp_crypto" class="form-control">
-                        <option value="ssl" <?= $curCrypto === 'ssl' ? 'selected' : '' ?>>SSL</option>
-                        <option value="tls" <?= $curCrypto === 'tls' ? 'selected' : '' ?>>TLS</option>
-                        <option value="" <?= $curCrypto === '' ? 'selected' : '' ?>>Ninguna</option>
+                        <option value="ssl">SSL</option>
+                        <option value="tls">TLS</option>
+                        <option value="">Ninguna</option>
                       </select>
                     </div>
                   </div>
                   <div class="form-row">
                     <div class="form-group col-md-6">
-                      <label for="smtp_user" id="lblSmtpUser">Usuario SMTP / Correo remitente</label>
-                      <input type="text" id="smtp_user" name="smtp_user" class="form-control" value="<?= htmlspecialchars($curUser, ENT_QUOTES, 'UTF-8'); ?>" placeholder="tucorreo@gmail.com">
+                      <label for="smtp_user" id="lblSmtpUser">Correo remitente verificado</label>
+                      <input type="text" id="smtp_user" name="smtp_user" class="form-control" placeholder="tucorreo@gmail.com" required>
+                      <small id="helpSmtpUser" class="form-text text-muted">En Brevo usa tu correo personal verificado (ej. <code>jairjomena@gmail.com</code>), NO <code>@smtp-brevo.com</code>.</small>
                     </div>
                     <div class="form-group col-md-6">
-                      <label for="smtp_pass" id="lblSmtpPass">Contraseña de aplicación / API Key <?= $hasPass ? '<span class="badge badge-success ml-1">Configurada</span>' : '<span class="badge badge-secondary ml-1">Sin configurar</span>' ?></label>
-                      <input type="password" id="smtp_pass" name="smtp_pass" class="form-control" placeholder="<?= $hasPass ? '•••••••• (dejar vacío para mantener la actual)' : 'Pegar App Password o API Key' ?>">
+                      <label for="smtp_pass" id="lblSmtpPass">API Key / Contraseña de aplicación</label>
+                      <input type="password" id="smtp_pass" name="smtp_pass" class="form-control" placeholder="Pegar API Key o App Password" required>
                     </div>
                   </div>
-                  <div class="d-flex flex-wrap align-items-center" style="gap:10px;">
-                    <button type="submit" class="btn btn-primary" style="background:#d9741d;border-color:#d9741d;">
-                      <i class="fa fa-save"></i> Guardar configuración de correo
-                    </button>
+                  <div class="form-group form-check">
+                    <input type="checkbox" class="form-check-input" id="predeterminado" name="predeterminado" value="1" checked>
+                    <label class="form-check-label" for="predeterminado">Establecer esta cuenta como predeterminada</label>
                   </div>
+                  <button type="submit" class="btn btn-primary" style="background:#d9741d;border-color:#d9741d;">
+                    <i class="fa fa-save"></i> Guardar cuenta de correo
+                  </button>
                 </form>
 
                 <hr>
                 <div class="form-row align-items-end">
                   <div class="form-group col-md-6 mb-0">
-                    <label for="email_prueba">Enviar correo de prueba a:</label>
+                    <label for="email_prueba">Enviar correo de prueba (usa la cuenta predeterminada) a:</label>
                     <input type="email" id="email_prueba" class="form-control" placeholder="ejemplo@correo.com" value="<?= htmlspecialchars($empRow->email_empresa, ENT_QUOTES, 'UTF-8'); ?>">
                   </div>
                   <div class="form-group col-md-4 mb-0">
@@ -225,21 +275,27 @@
               var driverSel = document.getElementById('mail_driver');
               function toggleMailFields() {
                 if (!driverSel) return;
-                var isSmtp = driverSel.value === 'smtp';
+                var d = driverSel.value;
+                var isSmtp = d === 'smtp';
                 document.querySelectorAll('.smtp-only-field').forEach(function(el) {
                   el.style.display = isSmtp ? '' : 'none';
                 });
                 var lblPass = document.getElementById('lblSmtpPass');
                 var lblUser = document.getElementById('lblSmtpUser');
+                var helpUser = document.getElementById('helpSmtpUser');
                 if (lblUser) lblUser.textContent = isSmtp ? 'Usuario SMTP / Correo' : 'Correo remitente verificado';
-                if (lblPass && lblPass.childNodes.length) {
-                  lblPass.childNodes[0].textContent = isSmtp ? 'Contraseña de aplicación SMTP ' : 'API Key (' + driverSel.value.toUpperCase() + ') ';
+                if (lblPass) lblPass.textContent = isSmtp ? 'Contraseña de aplicación SMTP' : 'API Key (' + d.toUpperCase() + ')';
+                if (helpUser) {
+                  if (d === 'brevo') helpUser.innerHTML = 'En Brevo usa tu correo personal verificado (ej. <code>jairjomena@gmail.com</code>), NO <code>@smtp-brevo.com</code>.';
+                  else if (d === 'resend') helpUser.innerHTML = 'En modo prueba usa <code>onboarding@resend.dev</code> o un correo de tu dominio verificado.';
+                  else helpUser.innerHTML = 'Correo con el que inicias sesión en el servidor SMTP.';
                 }
               }
               if (driverSel) {
                 driverSel.addEventListener('change', toggleMailFields);
                 toggleMailFields();
               }
+
               var frmMail = document.getElementById('formMailConfig');
               if (frmMail) {
                 frmMail.addEventListener('submit', function(e) {
@@ -249,13 +305,51 @@
                     .then(function(r) { return r.json(); })
                     .then(function(res) {
                       Swal.fire({ icon: res.status ? 'success' : 'error', title: res.status ? 'Guardado' : 'Error', text: res.msg });
-                      if (res.status) setTimeout(function(){ window.location.reload(); }, 1200);
+                      if (res.status) setTimeout(function(){ window.location.reload(); }, 1000);
                     })
                     .catch(function() {
-                      Swal.fire({ icon: 'error', title: 'Error', text: 'No se pudo guardar la configuración.' });
+                      Swal.fire({ icon: 'error', title: 'Error', text: 'No se pudo guardar la cuenta.' });
                     });
                 });
               }
+
+              document.querySelectorAll('.btn-set-default-mail').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                  var fd = new FormData();
+                  fd.append('id', this.getAttribute('data-id'));
+                  fetch('<?= base_url(); ?>Configuracion/setDefaultMail', { method: 'POST', body: fd })
+                    .then(function(r) { return r.json(); })
+                    .then(function(res) {
+                      Swal.fire({ icon: res.status ? 'success' : 'error', title: res.status ? 'Actualizado' : 'Error', text: res.msg });
+                      if (res.status) setTimeout(function(){ window.location.reload(); }, 900);
+                    });
+                });
+              });
+
+              document.querySelectorAll('.btn-delete-mail').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                  var id = this.getAttribute('data-id');
+                  Swal.fire({
+                    title: '¿Eliminar esta cuenta de correo?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d9741d',
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar'
+                  }).then(function(result) {
+                    if (!result.isConfirmed) return;
+                    var fd = new FormData();
+                    fd.append('id', id);
+                    fetch('<?= base_url(); ?>Configuracion/deleteMailAccount', { method: 'POST', body: fd })
+                      .then(function(r) { return r.json(); })
+                      .then(function(res) {
+                        Swal.fire({ icon: res.status ? 'success' : 'error', title: res.status ? 'Eliminada' : 'Error', text: res.msg });
+                        if (res.status) setTimeout(function(){ window.location.reload(); }, 900);
+                      });
+                  });
+                });
+              });
+
               var btnTest = document.getElementById('btnTestMail');
               if (btnTest) {
                 btnTest.addEventListener('click', function() {

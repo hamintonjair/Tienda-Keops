@@ -117,5 +117,76 @@
 		$this->db->where('id', $idConfiguracion);
 		return $this->db->update('empresa', $datos);
 	}
+
+	public function getMailAccounts()
+	{
+		if (!$this->db->table_exists('configuracion_correo')) {
+			return array();
+		}
+		$this->db->select('*');
+		$this->db->from('configuracion_correo');
+		$this->db->order_by('predeterminado', 'DESC');
+		$this->db->order_by('id', 'DESC');
+		return $this->db->get()->result();
+	}
+
+	public function getDefaultMailAccount()
+	{
+		if (!$this->db->table_exists('configuracion_correo')) {
+			return null;
+		}
+		$this->db->select('*');
+		$this->db->from('configuracion_correo');
+		$this->db->where('predeterminado', 1);
+		$this->db->limit(1);
+		$row = $this->db->get()->row();
+		if ($row) return $row;
+		$this->db->select('*');
+		$this->db->from('configuracion_correo');
+		$this->db->order_by('id', 'DESC');
+		$this->db->limit(1);
+		return $this->db->get()->row();
+	}
+
+	public function insertMailAccount($nombre, $mail_driver, $smtp_host, $smtp_port, $smtp_crypto, $smtp_user, $smtp_pass, $predeterminado)
+	{
+		$existing = $this->getMailAccounts();
+		if (empty($existing)) {
+			$predeterminado = 1;
+		}
+		if ($predeterminado) {
+			$this->db->update('configuracion_correo', array('predeterminado' => 0));
+		}
+		return $this->db->insert('configuracion_correo', array(
+			'nombre'         => $nombre,
+			'mail_driver'    => $mail_driver,
+			'smtp_host'      => $smtp_host,
+			'smtp_port'      => $smtp_port,
+			'smtp_crypto'    => $smtp_crypto,
+			'smtp_user'      => $smtp_user,
+			'smtp_pass'      => $smtp_pass,
+			'predeterminado' => $predeterminado ? 1 : 0,
+		));
+	}
+
+	public function setDefaultMailAccount($id)
+	{
+		$this->db->update('configuracion_correo', array('predeterminado' => 0));
+		$this->db->where('id', intval($id));
+		return $this->db->update('configuracion_correo', array('predeterminado' => 1));
+	}
+
+	public function deleteMailAccount($id)
+	{
+		$this->db->where('id', intval($id));
+		$ok = $this->db->delete('configuracion_correo');
+		if ($ok) {
+			$def = $this->getDefaultMailAccount();
+			if ($def && empty($def->predeterminado)) {
+				$this->setDefaultMailAccount($def->id);
+			}
+		}
+		return $ok;
+	}
 }
 ?>

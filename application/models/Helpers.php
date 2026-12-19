@@ -27,13 +27,15 @@
     {
         $empresa = $this->ConfiguracionModel->getEmpresa();
         $row = !empty($empresa) ? $empresa[0] : null;
+        $mailAcc = $this->ConfiguracionModel->getDefaultMailAccount();
+        $cfg = $mailAcc ? $mailAcc : $row;
 
-        $driver = ($row && !empty($row->mail_driver)) ? strtolower(trim($row->mail_driver)) : (getenv('MAIL_DRIVER') ?: 'smtp');
-        $smtpHost = ($row && !empty($row->smtp_host)) ? trim($row->smtp_host) : (getenv('SMTP_HOST') ?: 'smtp.gmail.com');
-        $smtpPort = ($row && !empty($row->smtp_port)) ? trim($row->smtp_port) : (getenv('SMTP_PORT') ?: '465');
-        $smtpCrypto = ($row && !empty($row->smtp_crypto)) ? strtolower(trim($row->smtp_crypto)) : (getenv('SMTP_CRYPTO') ?: 'ssl');
-        $smtpUser = ($row && !empty($row->smtp_user)) ? trim($row->smtp_user) : trim((string) getenv('SMTP_USER'));
-        $smtpPass = ($row && !empty($row->smtp_pass)) ? trim($row->smtp_pass) : trim((string) getenv('SMTP_PASS'));
+        $driver = ($cfg && !empty($cfg->mail_driver)) ? strtolower(trim($cfg->mail_driver)) : (getenv('MAIL_DRIVER') ?: 'smtp');
+        $smtpHost = ($cfg && !empty($cfg->smtp_host)) ? trim($cfg->smtp_host) : (getenv('SMTP_HOST') ?: 'smtp.gmail.com');
+        $smtpPort = ($cfg && !empty($cfg->smtp_port)) ? trim($cfg->smtp_port) : (getenv('SMTP_PORT') ?: '465');
+        $smtpCrypto = ($cfg && !empty($cfg->smtp_crypto)) ? strtolower(trim($cfg->smtp_crypto)) : (getenv('SMTP_CRYPTO') ?: 'ssl');
+        $smtpUser = ($cfg && !empty($cfg->smtp_user)) ? trim($cfg->smtp_user) : trim((string) getenv('SMTP_USER'));
+        $smtpPass = ($cfg && !empty($cfg->smtp_pass)) ? trim($cfg->smtp_pass) : trim((string) getenv('SMTP_PASS'));
 
         $emailRemitente = ($row && !empty($row->email_remitente)) ? trim($row->email_remitente) : $smtpUser;
         $nombreEmpresa = ($row && !empty($row->remitente)) ? trim($row->remitente) : (($row && !empty($row->empresa)) ? trim($row->empresa) : 'Tienda Virtual');
