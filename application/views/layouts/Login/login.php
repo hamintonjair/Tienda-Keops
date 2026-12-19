@@ -34,19 +34,26 @@
           </div>
           <div class="form-group">
             <label class="control-label">CONTRASEÑA</label>
-            <input id="txtPassword" class="form-control" type="password" name="txtPassword" placeholder="Password" value="123456">
+            <div class="input-group">
+              <input id="txtPassword" class="form-control" type="password" name="txtPassword" placeholder="Password" value="123456">
+              <div class="input-group-append">
+                <button class="btn btn-outline-secondary" type="button" id="btnTogglePass" title="Mostrar/ocultar contraseña" style="border-color:#ced4da;">
+                  <i class="fa fa-eye" id="iconTogglePass"></i>
+                </button>
+              </div>
+            </div>
           </div>
           <div class="alert alert-info py-1 px-2 text-center mb-2" style="font-size:12px;">
             <strong>Demo Admin:</strong> <code>prueba@gmail.com</code> &middot; <code>123456</code>
           </div>
           <div class="form-group">
             <div class="utility">             
-              <p class="semibold-text mb-2"><a href="#" data-toggle="flip">¿Olvidaste contraseña?</a></p>
+              <p class="semibold-text mb-2"><a href="#" data-toggle="flip" style="color:#d9741d;">¿Olvidaste contraseña?</a></p>
             </div>
           </div>
           <div id="alertLogin" class="text-center"></div>
           <div class="form-group btn-container">
-            <button type="submit" class="btn btn-info btn-block"><i class="fa fa-sign-in-alt"></i>INICIAR SESIÓN</button>           
+            <button type="submit" class="btn btn-primary btn-block" style="background:#d9741d;border-color:#d9741d;"><i class="fa fa-sign-in-alt"></i> INICIAR SESIÓN</button>           
           </div>              
         </form class="forget-form">        
         <form class="forget-form" id="formRecetPass" name="formRecetPass" action="">
@@ -85,10 +92,29 @@
       	$('.login-box').toggleClass('flipped');
       	return false;
       });
+      // Toggle mostrar/ocultar contraseña
+      var btnTogglePass = document.getElementById('btnTogglePass');
+      if (btnTogglePass) {
+        btnTogglePass.addEventListener('click', function() {
+          var inp = document.getElementById('txtPassword');
+          var ico = document.getElementById('iconTogglePass');
+          if (!inp) return;
+          if (inp.type === 'password') {
+            inp.type = 'text';
+            if (ico) { ico.classList.remove('fa-eye'); ico.classList.add('fa-eye-slash'); }
+          } else {
+            inp.type = 'password';
+            if (ico) { ico.classList.remove('fa-eye-slash'); ico.classList.add('fa-eye'); }
+          }
+        });
+      }
     </script>
   </body>
 
   <style>
+    .login-content .login-box {
+      min-height: 455px !important;
+    }
     #divLoading{
       position: absolute;
       top: 0;
