@@ -44,8 +44,9 @@
 
         // 1. Brevo HTTPS API (puerto 443 - funciona en Render Free y cualquier servidor)
         if ($driver === 'brevo') {
+            $senderEmail = !empty($smtpUser) ? $smtpUser : $emailRemitente;
             $payload = array(
-                'sender' => array('name' => $nombreEmpresa, 'email' => $emailRemitente ?: $smtpUser),
+                'sender' => array('name' => $nombreEmpresa, 'email' => $senderEmail),
                 'to' => array(array('email' => $emailDestino, 'name' => $nombreDestino ?: $emailDestino)),
                 'subject' => $asunto,
                 'htmlContent' => $mensajeHtml,
@@ -77,7 +78,7 @@
 
         // 2. Resend HTTPS API (puerto 443 - funciona en Render Free y cualquier servidor)
         if ($driver === 'resend') {
-            $fromAddr = $emailRemitente ?: 'onboarding@resend.dev';
+            $fromAddr = !empty($smtpUser) ? $smtpUser : ($emailRemitente ?: 'onboarding@resend.dev');
             $payload = array(
                 'from' => $nombreEmpresa . ' <' . $fromAddr . '>',
                 'to' => array($emailDestino),
