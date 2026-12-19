@@ -16,13 +16,29 @@
 .app-sidebar__toggle::before{
 	display: none;
 }
-.headerRegister, .header-primary{
-	background: #3975b9;
-	color: #FFF;
+.modal-header,
+.headerRegister,
+.header-primary{
+	background: #d9741d !important;
+	color: #FFF !important;
+	border-bottom: 1px solid #bf6315;
 }
 .headerUpdate{
-	background: #009688;
-	color: #FFF;
+	background: #b85d12 !important;
+	color: #FFF !important;
+	border-bottom: 1px solid #9d4e0e;
+}
+.modal-header .modal-title{
+	color: #FFF !important;
+}
+.modal-header .close{
+	color: #FFF !important;
+	opacity: 0.9;
+	text-shadow: none;
+}
+.modal-header .close:hover{
+	color: #FFF !important;
+	opacity: 1;
 }
 .textcenter{
 	text-align: center;

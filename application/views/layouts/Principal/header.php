@@ -93,7 +93,7 @@
 	<link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Cliente/assets2/css/main2.css">
 	<link rel="stylesheet" href="<?php echo base_url(); ?>assets/libreria/sweetalert2/dist/sweetalert2.min.css">
     <!-- <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/style.css">  -->
-	<link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/stylereal.css"> 
+	<link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/Template/Admin/css/stylereal.css?v=20261219"> 
 
 
 	<!-- Product Detail -->
