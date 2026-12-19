@@ -144,5 +144,61 @@ class Configuracion extends CI_Controller {
 			redirect('error');	
 		}
 		die();		
-	}	
+	}
+
+	public function putMailConfig()
+	{
+		ob_start();
+		$idConfiguracion = intval($this->input->post("idConfiguracion"));
+		$mail_driver = strtolower(trim((string) $this->input->post("mail_driver")));
+		if (!in_array($mail_driver, array('smtp', 'brevo', 'resend'))) {
+			$mail_driver = 'smtp';
+		}
+		$smtp_host   = trim((string) $this->input->post("smtp_host"));
+		$smtp_port   = trim((string) $this->input->post("smtp_port"));
+		$smtp_crypto = strtolower(trim((string) $this->input->post("smtp_crypto")));
+		$smtp_user   = trim((string) $this->input->post("smtp_user"));
+		$smtp_pass   = trim((string) $this->input->post("smtp_pass"));
+
+		$ok = $this->ConfiguracionModel->updateMailConfig(
+			$idConfiguracion,
+			$mail_driver,
+			$smtp_host,
+			$smtp_port,
+			$smtp_crypto,
+			$smtp_user,
+			$smtp_pass
+		);
+
+		$resultado = $ok
+			? array('status' => true, 'msg' => 'Configuración de correo guardada correctamente en la base de datos.')
+			: array('status' => false, 'msg' => 'No se pudo guardar la configuración de correo.');
+
+		while (ob_get_level() > 0) { ob_end_clean(); }
+		header('Content-Type: application/json; charset=utf-8');
+		echo json_encode($resultado, JSON_UNESCAPED_UNICODE);
+		die();
+	}
+
+	public function testMailConfig()
+	{
+		ob_start();
+		$emailPrueba = trim((string) $this->input->post("email_prueba"));
+		if (empty($emailPrueba) || !filter_var($emailPrueba, FILTER_VALIDATE_EMAIL)) {
+			$resultado = array('status' => false, 'msg' => 'Ingrese un correo electrónico válido para la prueba.');
+		} else {
+			$empresa = $this->ConfiguracionModel->getEmpresa();
+			$nombreEmpresa = !empty($empresa) ? $empresa[0]->empresa : 'Tienda Virtual';
+			$html = '<h2>Correo de prueba - ' . htmlspecialchars($nombreEmpresa, ENT_QUOTES, 'UTF-8') . '</h2>'
+				. '<p>Si recibiste este mensaje, la configuración de correo de tu tienda virtual está funcionando correctamente.</p>';
+			$res = $this->Helpers->dispatchRawEmail($emailPrueba, 'Administrador', 'Correo de prueba - ' . $nombreEmpresa, $html);
+			$resultado = $res['ok']
+				? array('status' => true, 'msg' => 'Correo de prueba enviado correctamente a ' . $emailPrueba)
+				: array('status' => false, 'msg' => $res['error']);
+		}
+		while (ob_get_level() > 0) { ob_end_clean(); }
+		header('Content-Type: application/json; charset=utf-8');
+		echo json_encode($resultado, JSON_UNESCAPED_UNICODE);
+		die();
+	}
 }

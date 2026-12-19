@@ -101,5 +101,21 @@
 
 	   return $this->db->update('empresa', $datos); 	
 	}
+
+	public function updateMailConfig($idConfiguracion, $mail_driver, $smtp_host, $smtp_port, $smtp_crypto, $smtp_user, $smtp_pass)
+	{
+		$datos = array(
+			'mail_driver' => $mail_driver,
+			'smtp_host'   => $smtp_host,
+			'smtp_port'   => $smtp_port,
+			'smtp_crypto' => $smtp_crypto,
+			'smtp_user'   => $smtp_user,
+		);
+		if ($smtp_pass !== '') {
+			$datos['smtp_pass'] = $smtp_pass;
+		}
+		$this->db->where('id', $idConfiguracion);
+		return $this->db->update('empresa', $datos);
+	}
 }
 ?>

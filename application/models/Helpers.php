@@ -23,99 +23,147 @@
     //Para envío de correo
 	const ENVIRONMENT = 1; // Local: 0, Produccón: 1;
 
-    function sendEmail($data,$template)
-    {  
-        $smtpUser = getenv('SMTP_USER');
-        $smtpPass = getenv('SMTP_PASS');
-        if (empty($smtpUser) || empty($smtpPass)) {
-            return true;
-        }
+    public function dispatchRawEmail($emailDestino, $nombreDestino, $asunto, $mensajeHtml, $emailCopia = '')
+    {
         $empresa = $this->ConfiguracionModel->getEmpresa();
-        $email_remitente = !empty($empresa) ? $empresa[0]->email_remitente : $smtpUser;
-        $N_empresa = !empty($empresa) ? $empresa[0]->empresa : 'Tienda Virtual';
+        $row = !empty($empresa) ? $empresa[0] : null;
 
-        $asunto = isset($data['asunto']) ? $data['asunto'] : '';
-        $emailDestino = isset($data['emailC']) ? $data['emailC'] : '';
-        $usuario = isset($data['nombreUsuario']) ? $data['nombreUsuario'] : '';
+        $driver = ($row && !empty($row->mail_driver)) ? strtolower(trim($row->mail_driver)) : (getenv('MAIL_DRIVER') ?: 'smtp');
+        $smtpHost = ($row && !empty($row->smtp_host)) ? trim($row->smtp_host) : (getenv('SMTP_HOST') ?: 'smtp.gmail.com');
+        $smtpPort = ($row && !empty($row->smtp_port)) ? trim($row->smtp_port) : (getenv('SMTP_PORT') ?: '465');
+        $smtpCrypto = ($row && !empty($row->smtp_crypto)) ? strtolower(trim($row->smtp_crypto)) : (getenv('SMTP_CRYPTO') ?: 'ssl');
+        $smtpUser = ($row && !empty($row->smtp_user)) ? trim($row->smtp_user) : trim((string) getenv('SMTP_USER'));
+        $smtpPass = ($row && !empty($row->smtp_pass)) ? trim($row->smtp_pass) : trim((string) getenv('SMTP_PASS'));
 
+        $emailRemitente = ($row && !empty($row->email_remitente)) ? trim($row->email_remitente) : $smtpUser;
+        $nombreEmpresa = ($row && !empty($row->remitente)) ? trim($row->remitente) : (($row && !empty($row->empresa)) ? trim($row->empresa) : 'Tienda Virtual');
+
+        if (empty($smtpPass) || ($driver === 'smtp' && empty($smtpUser))) {
+            return array('ok' => false, 'skipped' => true, 'error' => 'No hay credenciales de correo configuradas todavía (Configuración -> Configuración de Correo).');
+        }
+
+        // 1. Brevo HTTPS API (puerto 443 - funciona en Render Free y cualquier servidor)
+        if ($driver === 'brevo') {
+            $payload = array(
+                'sender' => array('name' => $nombreEmpresa, 'email' => $emailRemitente ?: $smtpUser),
+                'to' => array(array('email' => $emailDestino, 'name' => $nombreDestino ?: $emailDestino)),
+                'subject' => $asunto,
+                'htmlContent' => $mensajeHtml,
+            );
+            if (!empty($emailCopia) && filter_var($emailCopia, FILTER_VALIDATE_EMAIL)) {
+                $payload['cc'] = array(array('email' => $emailCopia));
+            }
+            $ch = curl_init('https://api.brevo.com/v3/smtp/email');
+            curl_setopt_array($ch, array(
+                CURLOPT_POST => true,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 10,
+                CURLOPT_HTTPHEADER => array(
+                    'accept: application/json',
+                    'api-key: ' . $smtpPass,
+                    'content-type: application/json',
+                ),
+                CURLOPT_POSTFIELDS => json_encode($payload),
+            ));
+            $resp = curl_exec($ch);
+            $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $err = curl_error($ch);
+            curl_close($ch);
+            if ($code >= 200 && $code < 300) {
+                return array('ok' => true, 'error' => '');
+            }
+            return array('ok' => false, 'error' => 'Error Brevo API (HTTP ' . $code . '): ' . ($err ?: $resp));
+        }
+
+        // 2. Resend HTTPS API (puerto 443 - funciona en Render Free y cualquier servidor)
+        if ($driver === 'resend') {
+            $fromAddr = $emailRemitente ?: 'onboarding@resend.dev';
+            $payload = array(
+                'from' => $nombreEmpresa . ' <' . $fromAddr . '>',
+                'to' => array($emailDestino),
+                'subject' => $asunto,
+                'html' => $mensajeHtml,
+            );
+            if (!empty($emailCopia) && filter_var($emailCopia, FILTER_VALIDATE_EMAIL)) {
+                $payload['cc'] = array($emailCopia);
+            }
+            $ch = curl_init('https://api.resend.com/emails');
+            curl_setopt_array($ch, array(
+                CURLOPT_POST => true,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 10,
+                CURLOPT_HTTPHEADER => array(
+                    'Authorization: Bearer ' . $smtpPass,
+                    'Content-Type: application/json',
+                ),
+                CURLOPT_POSTFIELDS => json_encode($payload),
+            ));
+            $resp = curl_exec($ch);
+            $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $err = curl_error($ch);
+            curl_close($ch);
+            if ($code >= 200 && $code < 300) {
+                return array('ok' => true, 'error' => '');
+            }
+            return array('ok' => false, 'error' => 'Error Resend API (HTTP ' . $code . '): ' . ($err ?: $resp));
+        }
+
+        // 3. SMTP tradicional (cPanel / VPS / Local)
         ob_start();
         try {
             $config = array(
                 'protocol' => 'smtp',
-                'smtp_host' => getenv('SMTP_HOST') ?: 'smtp.gmail.com',
+                'smtp_host' => $smtpHost,
                 'smtp_user' => $smtpUser,
                 'smtp_pass' => $smtpPass,
-                'smtp_port' => getenv('SMTP_PORT') ?: '465',
-                'smtp_crypto' => getenv('SMTP_CRYPTO') ?: 'ssl',
-                'smtp_timeout' => 5,
+                'smtp_port' => (int) $smtpPort,
+                'smtp_crypto' => $smtpCrypto,
+                'smtp_timeout' => 8,
                 'mailtype' => 'html',
                 'wordwrap' => TRUE,
                 'charset' => 'utf-8'
             );
-            $this->load->library('email', $config);
+            $this->load->library('email');
+            $this->email->initialize($config);
             $this->email->set_newline("\r\n");
-
-            $mensaje = $this->load->view('layouts/Email/'.$template.'.php', $data, TRUE);
-            $this->email->from($email_remitente, $N_empresa);
+            $this->email->from($emailRemitente ?: $smtpUser, $nombreEmpresa);
             $this->email->subject($asunto);
-            $this->email->message($mensaje);
-            $this->email->to($emailDestino, $usuario);
-            $respuesta = @$this->email->send();
+            $this->email->message($mensajeHtml);
+            $this->email->to($emailDestino);
+            if (!empty($emailCopia) && filter_var($emailCopia, FILTER_VALIDATE_EMAIL)) {
+                $this->email->cc($emailCopia);
+            }
+            $sent = @$this->email->send();
+            $debug = $sent ? '' : strip_tags($this->email->print_debugger(array('headers')));
             ob_end_clean();
-            return (bool) $respuesta;
+            if ($sent) {
+                return array('ok' => true, 'error' => '');
+            }
+            return array('ok' => false, 'error' => 'No se pudo conectar por SMTP (' . $smtpHost . ':' . $smtpPort . '). Nota: en Render Free los puertos SMTP están bloqueados; usa Brevo o Resend API. ' . substr($debug, 0, 180));
         } catch (\Throwable $e) {
             if (ob_get_level() > 0) ob_end_clean();
-            return false;
+            return array('ok' => false, 'error' => $e->getMessage());
         }
+    }
+
+    function sendEmail($data,$template)
+    {  
+        $asunto = isset($data['asunto']) ? $data['asunto'] : '';
+        $emailDestino = isset($data['emailC']) ? $data['emailC'] : '';
+        $usuario = isset($data['nombreUsuario']) ? $data['nombreUsuario'] : '';
+        $mensaje = $this->load->view('layouts/Email/'.$template.'.php', $data, TRUE);
+        $res = $this->dispatchRawEmail($emailDestino, $usuario, $asunto, $mensaje);
+        return !empty($res['ok']) || !empty($res['skipped']);
     }  
     //envio email pedidos
     public function sendEmailPedido($data, $pedido, $template)
     {    
-        $smtpUser = getenv('SMTP_USER');
-        $smtpPass = getenv('SMTP_PASS');
-        if (empty($smtpUser) || empty($smtpPass)) {
-            return true;
-        }
-        $empresa = $this->ConfiguracionModel->getEmpresa();
-        $email_remitente = !empty($empresa) ? $empresa[0]->email_remitente : $smtpUser;
-        $N_empresa = !empty($empresa) ? $empresa[0]->empresa : 'Tienda Virtual';
-
         $asunto = isset($data['asunto']) ? $data['asunto'] : '';
         $emailDestino = isset($data['email']) ? $data['email'] : '';
         $emailCopia = !empty($data['emailCopia']) ? $data['emailCopia'] : "";
-
-        ob_start();
-        try {
-            $config = array(
-                'protocol' => 'smtp',
-                'smtp_host' => getenv('SMTP_HOST') ?: 'smtp.gmail.com',
-                'smtp_user' => $smtpUser,
-                'smtp_pass' => $smtpPass,
-                'smtp_port' => getenv('SMTP_PORT') ?: '465',
-                'smtp_crypto' => getenv('SMTP_CRYPTO') ?: 'ssl',
-                'smtp_timeout' => 5,
-                'mailtype' => 'html',
-                'wordwrap' => TRUE,
-                'charset' => 'utf-8'
-            );
-            $this->load->library('email', $config);
-            $this->email->set_newline("\r\n");
-
-            $mensaje = $this->load->view('layouts/Email/'.$template.'.php', $pedido, TRUE);
-            $this->email->from($email_remitente, $N_empresa);
-            $this->email->subject($asunto);
-            $this->email->message($mensaje);
-            $this->email->to($emailDestino);
-            if (!empty($emailCopia)) {
-                $this->email->cc($emailCopia);
-            }
-            $respuesta = @$this->email->send();
-            ob_end_clean();
-            return (bool) $respuesta;
-        } catch (\Throwable $e) {
-            if (ob_get_level() > 0) ob_end_clean();
-            return false;
-        }
+        $mensaje = $this->load->view('layouts/Email/'.$template.'.php', $pedido, TRUE);
+        $res = $this->dispatchRawEmail($emailDestino, '', $asunto, $mensaje, $emailCopia);
+        return !empty($res['ok']) || !empty($res['skipped']);
     } 
    
     //control de modulos de inicio de sesion ´para los roles

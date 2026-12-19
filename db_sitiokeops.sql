@@ -130,7 +130,13 @@ CREATE TABLE `empresa` (
   `instagram` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_swedish_ci DEFAULT NULL,
   `linkedin` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_swedish_ci DEFAULT NULL,
   `twitter` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_swedish_ci DEFAULT NULL,
-  `logo` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_swedish_ci DEFAULT NULL
+  `logo` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_swedish_ci DEFAULT NULL,
+  `mail_driver` varchar(20) NOT NULL DEFAULT 'smtp',
+  `smtp_host` varchar(150) DEFAULT 'smtp.gmail.com',
+  `smtp_port` varchar(10) DEFAULT '465',
+  `smtp_crypto` varchar(10) DEFAULT 'ssl',
+  `smtp_user` varchar(150) DEFAULT NULL,
+  `smtp_pass` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_swedish_ci;
 
 --
