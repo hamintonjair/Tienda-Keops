@@ -117,7 +117,7 @@
 			// }
 			$totalVentasMes = 0;
 			$arrVentaDias = array();
-			$dias = cal_days_in_month(CAL_GREGORIAN,$mes, $anio);
+			$dias = (int) date('t', mktime(0, 0, 0, (int) $mes, 1, (int) $anio));
 
 			$n_dia = 1;
 			for ($i=0; $i < $dias ; $i++) { 
