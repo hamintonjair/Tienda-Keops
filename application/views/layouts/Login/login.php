@@ -30,11 +30,14 @@
           <h3 class="login-head"><i class="fa fa-lg fa-fw fa-user"></i>INICIAR SESIÓN</h3>           
           <div class="form-group">
             <label class="control-label">USUARIO</label>
-            <input id="txtEmail" class="form-control" type="text" name="txtEmail" placeholder="Email" autofocus>
+            <input id="txtEmail" class="form-control" type="text" name="txtEmail" placeholder="Email" value="prueba@gmail.com" autofocus>
           </div>
           <div class="form-group">
             <label class="control-label">CONTRASEÑA</label>
-            <input id="txtPassword" class="form-control" type="password" name="txtPassword" placeholder="Password">
+            <input id="txtPassword" class="form-control" type="password" name="txtPassword" placeholder="Password" value="123456">
+          </div>
+          <div class="alert alert-info py-1 px-2 text-center mb-2" style="font-size:12px;">
+            <strong>Demo Admin:</strong> <code>prueba@gmail.com</code> &middot; <code>123456</code>
           </div>
           <div class="form-group">
             <div class="utility">             
